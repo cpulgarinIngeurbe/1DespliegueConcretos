@@ -100,7 +100,8 @@ jobs:
                   '24603 - FLORA - PARQUE CENTRAL LOS ROBLES': 'FLORA',
                   '28229 - PIAZZA TRIANGULO DE BAVARIA': 'PIAZZA',
                   '29007 - VENTO TIPO C': 'VENTO',
-                  '29548 - ALCAZAR PPTO C': 'ALCAZAR'
+                  '29548 - ALCAZAR PPTO C': 'ALCAZAR',
+                  '28990 - TREZE PPTO C': 'TREZE'
               }
 
               valores_antes = df_unificado['Proyecto'].nunique()
