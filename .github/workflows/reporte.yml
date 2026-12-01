@@ -48,6 +48,7 @@ jobs:
           EMAIL_ALBURA: ${{ secrets.EMAIL_ALBURA }}
           EMAIL_VENTO: ${{ secrets.EMAIL_VENTO }}
           EMAIL_ALCAZAR: ${{ secrets.EMAIL_ALCAZAR }}
+          EMAIL_TREZE: ${{ secrets.EMAIL_TREZE }}
           EMAIL_PIAZZA: ${{ secrets.EMAIL_PIAZZA }}
           CORREO_PRUEBA: ${{ inputs.correo_prueba }}
         run: |
@@ -103,7 +104,7 @@ jobs:
               except:
                   return ''
 
-          PROYECTOS = ['FLORA', 'TERRA', 'NATIVA', 'VIALE', 'ALBURA', 'VENTO', 'ALCAZAR', 'PIAZZA']
+          PROYECTOS = ['FLORA', 'TERRA', 'NATIVA', 'VIALE', 'ALBURA', 'VENTO', 'ALCAZAR', 'TREZE', 'PIAZZA']
           ARCHIVO_CONTROL = '.github/data/enviados.csv'
 
           def clave_proyecto(nombre):

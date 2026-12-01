@@ -41,21 +41,26 @@
         top.appendChild(f);
     }
 
-    // Indicadores (totales sin filtros)
-    var proyectos = {};
-    datosConsolidado.forEach(function (r) { if (r['Proyecto']) proyectos[r['Proyecto']] = 1; });
-    var items = [[datosConsolidado.length, 'Ensayos'], [Object.keys(proyectos).length, 'Proyectos']];
-    if (typeof datosIncumplimientos !== 'undefined') items.push([datosIncumplimientos.length, 'Registros en alerta']);
+    // Indicadores: reflejan lo que se está filtrando
     var box = document.createElement('div');
     box.className = 'ig-kpis';
-    items.forEach(function (it) {
+    var cifras = ['Ensayos', 'Proyectos', 'Registros en alerta'].map(function (nombre) {
         var d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span');
         d.className = 'ig-kpi';
-        b.textContent = it[0].toLocaleString('es-CO');
-        s.textContent = it[1];
+        b.textContent = '0';
+        s.textContent = nombre;
         d.appendChild(b);
         d.appendChild(s);
         box.appendChild(d);
+        return b;
     });
+    var tablasOriginal = window.actualizarTablas;
+    window.actualizarTablas = function () {
+        tablasOriginal.apply(this, arguments);
+        var proyectos = new Set(datosActualesConsolidado.map(function (r) { return r['Proyecto']; }));
+        [datosActualesConsolidado.length, proyectos.size, datosActualesIncumplimientos.length].forEach(function (v, i) {
+            cifras[i].textContent = v.toLocaleString('es-CO');
+        });
+    };
     header.appendChild(box);
 })();
