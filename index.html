@@ -9,7 +9,7 @@
     <script>
         // Anti-cache: en cada carga limpia caches/service workers y verifica que esta sea la ULTIMA version publicada.
         (function () {
-            var BUILD_ID = "20261206195737";
+            var BUILD_ID = "20261206215612";
             try {
                 if ('serviceWorker' in navigator) {
                     navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
@@ -2621,4 +2621,4 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
     </script>
 </body>
 </html>
-<!-- Generated: 2026-12-06T19:57:41.910604 -->
+<!-- Generated: 2026-12-06T21:56:16.942762 -->
