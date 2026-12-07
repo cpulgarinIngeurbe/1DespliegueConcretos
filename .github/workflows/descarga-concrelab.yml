@@ -23,7 +23,7 @@ jobs:
           pip install playwright
           playwright install chromium
 
-      - name: ⬇️ Descargar Excel de Concrelab (FLORA, TERRA, ALBURA, VENTO, ALCAZAR y TREZE)
+      - name: ⬇️ Descargar Excel de Concrelab (FLORA, TERRA, ALBURA, VENTO, ALCAZAR, TREZE y ZENTO)
         env:
           CONCRELAB_FLORA_USER: ${{ secrets.CONCRELAB_FLORA_USER }}
           CONCRELAB_FLORA_PASS: ${{ secrets.CONCRELAB_FLORA_PASS }}
@@ -37,6 +37,8 @@ jobs:
           CONCRELAB_ALCAZAR_PASS: ${{ secrets.CONCRELAB_ALCAZAR_PASS }}
           CONCRELAB_TREZE_USER: ${{ secrets.CONCRELAB_TREZE_USER }}
           CONCRELAB_TREZE_PASS: ${{ secrets.CONCRELAB_TREZE_PASS }}
+          CONCRELAB_ZENTO_USER: ${{ secrets.CONCRELAB_ZENTO_USER }}
+          CONCRELAB_ZENTO_PASS: ${{ secrets.CONCRELAB_ZENTO_PASS }}
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: |
           python << 'EOF'
@@ -46,7 +48,7 @@ jobs:
           from pathlib import Path
 
           # Lista de proyectos
-          proyectos = ['FLORA', 'TERRA', 'ALBURA', 'VENTO', 'ALCAZAR', 'TREZE']
+          proyectos = ['FLORA', 'TERRA', 'ALBURA', 'VENTO', 'ALCAZAR', 'TREZE', 'ZENTO']
 
           # Crear carpeta datos si no existe
           Path('datos').mkdir(exist_ok=True)

@@ -94,7 +94,7 @@ jobs:
 
               # Nombre corto por palabra clave: Concrelab cambia el nombre largo sin aviso
               claves = {'FLORA': 'FLORA', 'TERRA': 'TERRA', 'NATIVA': 'NATIVA', 'VIALE': 'VIALE 26',
-                        'ALBURA': 'ALBURA', 'VENTO': 'VENTO', 'ALCAZAR': 'ALCAZAR', 'TREZE': 'TREZE', 'PIAZZA': 'PIAZZA'}
+                        'ALBURA': 'ALBURA', 'VENTO': 'VENTO', 'ALCAZAR': 'ALCAZAR', 'TREZE': 'TREZE', 'ZENTO': 'ZENTO', 'PIAZZA': 'PIAZZA'}
 
               valores_antes = df_unificado['Proyecto'].nunique()
 
