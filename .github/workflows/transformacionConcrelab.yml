@@ -59,12 +59,9 @@ jobs:
               df = pd.read_excel(ruta_origen, skiprows=3)
               print(f'[+] Filas iniciales: {len(df)}')
 
-              # Filtrar solo registros donde "Tipo de mezcla" contiene "Concreto"
+              # Se conservan TODOS los tipos de mezcla (Concreto, Mortero, Grouting): debe coincidir con la plataforma
               if 'Tipo de mezcla' in df.columns:
-                  df_original = len(df)
-                  df = df[df['Tipo de mezcla'].str.contains('Concreto', case=False, na=False)]
-                  filas_filtradas = df_original - len(df)
-                  print(f'[+] Filtrados por "Concreto": {len(df)} filas (eliminadas {filas_filtradas})')
+                  print(f'[+] Tipos de mezcla: {df["Tipo de mezcla"].value_counts(dropna=False).to_dict()}')
               else:
                   print(f'[!] Advertencia: Campo "Tipo de mezcla" no encontrado')
                   print(f'[*] Columnas disponibles: {list(df.columns)}')
