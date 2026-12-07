@@ -41,16 +41,7 @@ jobs:
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
-          EMAIL_FLORA: ${{ secrets.EMAIL_FLORA }}
-          EMAIL_TERRA: ${{ secrets.EMAIL_TERRA }}
-          EMAIL_NATIVA: ${{ secrets.EMAIL_NATIVA }}
-          EMAIL_VIALE: ${{ secrets.EMAIL_VIALE }}
-          EMAIL_ALBURA: ${{ secrets.EMAIL_ALBURA }}
-          EMAIL_VENTO: ${{ secrets.EMAIL_VENTO }}
-          EMAIL_ALCAZAR: ${{ secrets.EMAIL_ALCAZAR }}
-          EMAIL_TREZE: ${{ secrets.EMAIL_TREZE }}
-          EMAIL_ZENTO: ${{ secrets.EMAIL_ZENTO }}
-          EMAIL_PIAZZA: ${{ secrets.EMAIL_PIAZZA }}
+          TODOS_SECRETS: ${{ toJSON(secrets) }}
           CORREO_PRUEBA: ${{ inputs.correo_prueba }}
         run: |
           import requests
@@ -150,7 +141,21 @@ jobs:
           mail_from = os.getenv('MAIL_FROM')
           archivo_incumplimientos = "desplegable/Incumplimientos.xlsx"
 
-          proyectos_correos = {clave: os.getenv('EMAIL_' + clave) for clave in PROYECTOS}
+          # Destinatarios por proyecto: EMAIL_<P>, EMAIL1_<P>, EMAIL2_<P>, ... (cada secret admite varios correos separados por , o ;)
+          import json, re
+          patron_email = re.compile(r'^EMAIL(\d*)_(.+)$')
+          proyectos_correos = {clave: [] for clave in PROYECTOS}
+          encontrados = []
+          for nombre, valor in json.loads(os.getenv('TODOS_SECRETS') or '{}').items():
+              m = patron_email.match(nombre.upper())
+              if m and m.group(2) in proyectos_correos:
+                  encontrados.append((m.group(2), int(m.group(1) or 0), nombre))
+                  for c in re.split(r'[;,\s]+', str(valor or '')):
+                      if c and '@' in c and c.lower() not in [x.lower() for x in proyectos_correos[m.group(2)]]:
+                          proyectos_correos[m.group(2)].append(c)
+          for clave in PROYECTOS:
+              nombres = ', '.join(n for q, _, n in sorted(encontrados, key=lambda x: x[1]) if q == clave) or 'sin secrets'
+              print(f'  [+] Destinatarios {clave}: {len(proyectos_correos[clave])} ({nombres})')
 
           correo_prueba = (os.getenv('CORREO_PRUEBA') or '').strip()
           if correo_prueba:
@@ -204,8 +209,8 @@ jobs:
 
                   email_destino = proyectos_correos.get(proyecto)
                   if correo_prueba:
-                      print(f'\n[PRUEBA] {proyecto}: correo real configurado = {"SI" if email_destino else "NO"}')
-                      email_destino = correo_prueba
+                      print(f'\n[PRUEBA] {proyecto}: destinatarios reales configurados = {len(email_destino or [])}')
+                      email_destino = [correo_prueba]
                   if not email_destino:
                       print(f'\n[!] Advertencia: No hay correo configurado para proyecto: {proyecto}')
                       continue
@@ -325,13 +330,7 @@ jobs:
                               'contentType': 'HTML',
                               'content': html_correo
                           },
-                          'toRecipients': [
-                              {
-                                  'emailAddress': {
-                                      'address': email_destino
-                                  }
-                              }
-                          ],
+                          'toRecipients': [{'emailAddress': {'address': c}} for c in email_destino],
                           'attachments': [
                               {
                                   '@odata.type': '#microsoft.graph.fileAttachment',
@@ -353,7 +352,7 @@ jobs:
 
                   if send_response.status_code in [200, 202]:
                       print(f'  [+] Email enviado exitosamente')
-                      print(f'  [+] Destinatario: {email_destino}')
+                      print(f'  [+] Destinatarios ({len(email_destino)}): {", ".join(email_destino)}')
                       if not correo_prueba:
                           print(f'  [+] {len(ids_a_enviar)} registros marcados como enviados')
                           ids_ya_enviados_global.update(ids_a_enviar)
