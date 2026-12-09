@@ -39,3 +39,10 @@
 .ct-val { font-size: 9px; font-weight: 700; fill: #4B4F1D; }
 .ct-modal { width: min(720px, 100%); }
 .ct-tit { font-size: 10px; font-weight: 700; fill: #4B4F1D; }
+.ct-guia { stroke: #A3C610; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.ct-marca { fill: #A3C610; stroke: #4B4F1D; stroke-width: 2.5; }
+.ct-burbuja { fill: #4B4F1D; }
+.ct-burbujat { font-size: 9.5px; font-weight: 700; fill: #fff; }
+.ct-tabla tbody tr.ct-hl td { background: #A3C610 !important; color: #2c2f0f; font-weight: 700; }
+#dataTableConsolidado tbody tr, #dataTableAlertas tbody tr { cursor: pointer; }
+.ct-scroll { max-height: 190px; overflow: auto; position: relative; border: 1px solid #e5e2dd; border-radius: 8px; }
