@@ -36,13 +36,15 @@
     function grafica(g) {
         var pts = g.filas.map(function (r) { return [Number(r[K_ED]), Number(r[K_TE])]; }).filter(function (p) { return isFinite(p[0]) && isFinite(p[1]); }).sort(function (a, b) { return a[0] - b[0]; });
         if (!pts.length) return '';
-        var W = 560, H = 230, L = 40, Rr = 16, T = 16, B = 32, xm = Math.max.apply(null, pts.map(function (p) { return p[0]; })) || 1;
+        var W = 560, H = 250, L = 40, Rr = 16, T = 36, B = 32, xm = Math.max.apply(null, pts.map(function (p) { return p[0]; })) || 1;
         var ym = Math.max(g.fc, Math.max.apply(null, pts.map(function (p) { return p[1]; }))) * 1.08;
         var paso = ym > 40 ? 10 : ym > 16 ? 5 : 2;
         ym = Math.ceil(ym / paso) * paso;
         function X(v) { return L + v / xm * (W - L - Rr); }
         function Y(v) { return H - B - v / ym * (H - B - T); }
         var o = '<svg class="ct-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Curva teórica ' + esc(g.proyecto) + ' ' + g.fc + ' MPa">';
+        var l1 = [g.proyecto || '—', 'Código: ' + (g.codigo || '—'), 'Producto: ' + (g.producto || '—')], l2 = 'f’c ' + num(g.fc, g.fc % 1 ? 1 : 0) + ' MPa' + (g.acel ? ' · Acelerado ' + g.acel + ' d' : '');
+        o += '<text x="' + L + '" y="11" class="ct-tit">' + esc(l1.join('  ·  ')) + '</text><text x="' + L + '" y="24" class="ct-eje">' + esc(l2) + '</text>';
         for (var y = 0; y <= ym + 1e-9; y += paso) o += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(y) + '" y2="' + Y(y) + '" class="ct-grid"/><text x="' + (L - 6) + '" y="' + (Y(y) + 3) + '" class="ct-eje" text-anchor="end">' + y + '</text>';
         var pasoX = xm > 40 ? 7 : xm > 20 ? 4 : xm > 10 ? 2 : 1;
         for (var x = 0; x <= xm + 1e-9; x += pasoX) o += '<text x="' + X(x) + '" y="' + (H - B + 13) + '" class="ct-eje" text-anchor="middle">' + x + '</text>';
