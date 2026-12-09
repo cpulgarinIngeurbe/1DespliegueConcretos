@@ -38,6 +38,15 @@
         var f = document.createElement('span');
         f.className = 'ig-date';
         f.textContent = 'Datos al ' + formatearFecha(primera);
+        // Hora de la última sincronización (BUILD_ID = AAAAMMDDHHMMSS en UTC), en horario de Colombia
+        var b = typeof BUILD_ID === 'string' && /^\d{14}$/.test(BUILD_ID) ? BUILD_ID : '';
+        if (b) {
+            try {
+                var d = new Date(Date.UTC(+b.slice(0, 4), +b.slice(4, 6) - 1, +b.slice(6, 8), +b.slice(8, 10), +b.slice(10, 12), +b.slice(12, 14)));
+                var hora = new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', hour: 'numeric', minute: '2-digit', hour12: true }).format(d).replace(/ | /g, ' ');
+                f.textContent += ' · Sincronizado ' + hora + ' (hora Colombia)';
+            } catch (e) { }
+        }
         top.appendChild(f);
     }
 

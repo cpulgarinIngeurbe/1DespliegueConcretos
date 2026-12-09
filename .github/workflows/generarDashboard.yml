@@ -263,6 +263,7 @@ jobs:
                   // Anti-cache: en cada carga limpia caches/service workers y verifica que esta sea la ULTIMA version publicada.
                   (function () {{
                       var BUILD_ID = "{build_id}";
+                      window.BUILD_ID = BUILD_ID; // lo usa el encabezado para mostrar la hora de sincronización
                       try {{
                           if ('serviceWorker' in navigator) {{
                               navigator.serviceWorker.getRegistrations().then(function (rs) {{ rs.forEach(function (r) {{ r.unregister(); }}); }}).catch(function () {{}});
