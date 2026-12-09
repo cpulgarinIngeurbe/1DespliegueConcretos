@@ -9,7 +9,7 @@
     <script>
         // Anti-cache: en cada carga limpia caches/service workers y verifica que esta sea la ULTIMA version publicada.
         (function () {
-            var BUILD_ID = "20261209161057";
+            var BUILD_ID = "20261209161556";
             window.BUILD_ID = BUILD_ID; // lo usa el encabezado para mostrar la hora de sincronización
             try {
                 if ('serviceWorker' in navigator) {
@@ -2573,7 +2573,7 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
     var selProy = [];
     var resistencias = Array.from(new Set(claves.map(function (k) { return grupos[k].fc; })));
     var seleccion = [];
-    var vista = 'grafica';
+    var vista = 'tabla';
 
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function num(v, d) { return Number(v).toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -2825,4 +2825,4 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
     </script>
 </body>
 </html>
-<!-- Generated: 2026-12-09T16:11:08.753091 -->
+<!-- Generated: 2026-12-09T16:16:05.628510 -->
