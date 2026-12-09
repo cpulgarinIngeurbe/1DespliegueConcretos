@@ -41,7 +41,7 @@
         var visibles = claves.filter(function (k) { return (!seleccion.length || seleccion.indexOf(grupos[k].fc) >= 0) && (!selProy.length || selProy.indexOf(grupos[k].proyecto) >= 0); });
         resumen.textContent = visibles.length + ' de ' + claves.length + ' curva(s) · ' + datos.length + ' puntos';
         if (!claves.length) {
-            cuerpo.innerHTML = '<p class="ct-vacio">Aún no hay curvas cargadas. Cárgalas con la herramienta local «curvas teóricas» y publica el archivo <b>Estandar/CurvasTeoricas.csv</b>.</p>';
+            cuerpo.innerHTML = '<p class="ct-vacio">Aún no hay curvas teóricas disponibles.</p>';
             return;
         }
         cuerpo.innerHTML = visibles.map(function (k) {
