@@ -1,17 +1,17 @@
 // ===== Curvas teóricas: ventana emergente con las tablas cargadas (Estandar/CurvasTeoricas.csv) =====
 (function () {
     'use strict';
-    var K_PY = 'Proyecto', K_FC = 'Resistencia final esperada (MPa)', K_ED = 'Edad (días)', K_TE = 'Resistencia teórica (MPa)', K_PR = 'Producto';
+    var K_PY = 'Proyecto', K_FC = 'Resistencia final esperada (MPa)', K_ED = 'Edad (días)', K_TE = 'Resistencia teórica (MPa)', K_PR = 'Producto', K_AC = 'Acelerado (días)';
     var datos = Array.isArray(window.CURVAS_TEORICAS) ? window.CURVAS_TEORICAS : [];
 
     // Grupos por resistencia final (+ producto)
     var grupos = {}, claves = [];
     datos.forEach(function (r) {
-        var k = (r[K_PY] || '') + '|' + r[K_FC] + '|' + (r[K_PR] || '');
-        if (!grupos[k]) { grupos[k] = { proyecto: r[K_PY] || '', fc: Number(r[K_FC]), producto: r[K_PR] || '', filas: [] }; claves.push(k); }
+        var k = (r[K_PY] || '') + '|' + r[K_FC] + '|' + (r[K_PR] || '') + '|' + (r[K_AC] || '');
+        if (!grupos[k]) { grupos[k] = { proyecto: r[K_PY] || '', fc: Number(r[K_FC]), producto: r[K_PR] || '', acel: Number(r[K_AC]) || 0, filas: [] }; claves.push(k); }
         grupos[k].filas.push(r);
     });
-    claves.sort(function (a, b) { return grupos[a].proyecto.localeCompare(grupos[b].proyecto) || grupos[a].fc - grupos[b].fc || grupos[a].producto.localeCompare(grupos[b].producto); });
+    claves.sort(function (a, b) { return grupos[a].proyecto.localeCompare(grupos[b].proyecto) || grupos[a].fc - grupos[b].fc || grupos[a].producto.localeCompare(grupos[b].producto) || grupos[a].acel - grupos[b].acel; });
     var proyectos = Array.from(new Set(claves.map(function (k) { return grupos[k].proyecto; })));
     var selProy = [];
     var resistencias = Array.from(new Set(claves.map(function (k) { return grupos[k].fc; })));
@@ -76,7 +76,7 @@
         }
         cuerpo.innerHTML = visibles.map(function (k) {
             var g = grupos[k];
-            return '<section class="ct-grupo"><h3>' + esc(g.proyecto || '—') + ' · ' + num(g.fc, g.fc % 1 ? 1 : 0) + ' MPa' + (g.producto ? ' <small>' + esc(g.producto) + '</small>' : '') + '</h3>' + (vista !== 'tabla' ? grafica(g) : '') + (vista === 'grafica' ? '</section>' : '<table class="ct-tabla"><thead><tr><th>Proyecto</th><th>Resistencia final esperada (MPa)</th><th>Edad (días)</th><th>Resistencia teórica (MPa)</th></tr></thead><tbody>' +
+            return '<section class="ct-grupo"><h3>' + esc(g.proyecto || '—') + ' · ' + num(g.fc, g.fc % 1 ? 1 : 0) + ' MPa' + (g.acel ? ' <small>Acelerado ' + g.acel + ' d</small>' : '') + (g.producto ? ' <small>' + esc(g.producto) + '</small>' : '') + '</h3>' + (vista !== 'tabla' ? grafica(g) : '') + (vista === 'grafica' ? '</section>' : '<table class="ct-tabla"><thead><tr><th>Proyecto</th><th>Resistencia final esperada (MPa)</th><th>Edad (días)</th><th>Resistencia teórica (MPa)</th></tr></thead><tbody>' +
                 g.filas.map(function (r) {
                     return '<tr><td>' + esc(r[K_PY] || '—') + '</td><td>' + num(r[K_FC], 1) + '</td><td>' + num(r[K_ED], 0) + '</td><td>' + num(r[K_TE], 2) + '</td></tr>';
                 }).join('') + '</tbody></table></section>');
