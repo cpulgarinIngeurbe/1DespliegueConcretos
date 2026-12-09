@@ -9,7 +9,7 @@
     <script>
         // Anti-cache: en cada carga limpia caches/service workers y verifica que esta sea la ULTIMA version publicada.
         (function () {
-            var BUILD_ID = "20261209180411";
+            var BUILD_ID = "20261209181103";
             window.BUILD_ID = BUILD_ID; // lo usa el encabezado para mostrar la hora de sincronización
             try {
                 if ('serviceWorker' in navigator) {
@@ -2598,11 +2598,11 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
     document.body.appendChild(overlay);
     var vistaEl = overlay.querySelector('#ctVista'), chipsP = overlay.querySelector('#ctChipsP'), chips = overlay.querySelector('#ctChips'), cuerpo = overlay.querySelector('#ctCuerpo'), resumen = overlay.querySelector('#ctResumen');
 
-    function grafica(g, marca) {
+    function grafica(g, marca, res) {
         var pts = g.filas.map(function (r) { return [Number(r[K_ED]), Number(r[K_TE])]; }).filter(function (p) { return isFinite(p[0]) && isFinite(p[1]); }).sort(function (a, b) { return a[0] - b[0]; });
         if (!pts.length) return '';
         var W = 560, H = 250, L = 40, Rr = 16, T = 36, B = 32, xm = Math.max.apply(null, pts.map(function (p) { return p[0]; })) || 1;
-        var ym = Math.max(g.fc, Math.max.apply(null, pts.map(function (p) { return p[1]; }))) * 1.08;
+        var ym = Math.max(g.fc, res ? res.val : 0, Math.max.apply(null, pts.map(function (p) { return p[1]; }))) * 1.08;
         var paso = ym > 40 ? 10 : ym > 16 ? 5 : 2;
         ym = Math.ceil(ym / paso) * paso;
         function X(v) { return L + v / xm * (W - L - Rr); }
@@ -2630,13 +2630,20 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
                 '<circle cx="' + mx + '" cy="' + my + '" r="7" class="ct-marca"><title>' + num(marca.edad, 0) + ' días: ' + num(marca.val, 2) + ' MPa</title></circle>' +
                 '<rect x="' + (tx - 50) + '" y="' + (Number(my) - 30) + '" width="100" height="18" rx="9" class="ct-burbuja"/><text x="' + tx + '" y="' + (Number(my) - 17) + '" class="ct-burbujat" text-anchor="middle">' + num(marca.val, 2) + ' MPa · ' + num(marca.edad, 0) + ' d</text>';
         }
+        if (res) {
+            var rx = X(res.edad).toFixed(1), ry = Y(res.val).toFixed(1), debajo = marca && res.val < marca.val, rtx = Math.min(Math.max(Number(rx), L + 62), W - Rr - 62),
+                ok = !marca || res.val >= marca.val, col = ok ? '#2E7D32' : '#C62828', by = debajo ? Number(ry) + 12 : Number(ry) - 32;
+            o += '<polygon points="' + rx + ',' + (Number(ry) - 8) + ' ' + (Number(rx) + 8) + ',' + ry + ' ' + rx + ',' + (Number(ry) + 8) + ' ' + (Number(rx) - 8) + ',' + ry + '" class="ct-res" style="fill:' + col + '"><title>Resultado: ' + num(res.val, 2) + ' MPa a ' + num(res.edad, 0) + ' días</title></polygon>' +
+                '<rect x="' + (rtx - 60) + '" y="' + by + '" width="120" height="18" rx="9" style="fill:' + col + '"/><text x="' + rtx + '" y="' + (by + 13) + '" class="ct-burbujat" text-anchor="middle">Resultado ' + num(res.val, 2) + ' MPa</text>';
+        }
         return o + '</svg>';
     }
 
-    function tablaHtml(g, edadMarca) {
-        return '<table class="ct-tabla"><thead><tr><th>Proyecto</th><th>Código</th><th>Producto</th><th>Resistencia final esperada (MPa)</th><th>Edad (días)</th><th>Resistencia teórica (MPa)</th></tr></thead><tbody>' +
+    function tablaHtml(g, edadMarca, resultado) {
+        var conRes = resultado != null && isFinite(resultado);
+        return '<table class="ct-tabla"><thead><tr><th>Proyecto</th><th>Código</th><th>Producto</th><th>Resistencia final esperada (MPa)</th><th>Edad (días)</th><th>Resistencia teórica (MPa)</th>' + (conRes ? '<th>Resultado (MPa)</th>' : '') + '</tr></thead><tbody>' +
             g.filas.map(function (r) {
-                return '<tr' + (edadMarca != null && Math.round(Number(r[K_ED])) === edadMarca ? ' class="ct-hl"' : '') + '><td>' + esc(r[K_PY] || '—') + '</td><td>' + esc(r[K_CO] || '—') + '</td><td>' + esc(r[K_PR] || '—') + '</td><td>' + num(r[K_FC], 1) + '</td><td>' + num(r[K_ED], 0) + '</td><td>' + num(r[K_TE], 2) + '</td></tr>';
+                return '<tr' + (edadMarca != null && Math.round(Number(r[K_ED])) === edadMarca ? ' class="ct-hl"' : '') + '><td>' + esc(r[K_PY] || '—') + '</td><td>' + esc(r[K_CO] || '—') + '</td><td>' + esc(r[K_PR] || '—') + '</td><td>' + num(r[K_FC], 1) + '</td><td>' + num(r[K_ED], 0) + '</td><td>' + num(r[K_TE], 2) + '</td>' + (conRes ? '<td>' + (edadMarca != null && Math.round(Number(r[K_ED])) === edadMarca ? num(resultado, 2) : '') + '</td>' : '') + '</tr>';
             }).join('') + '</tbody></table>';
     }
 
@@ -2666,11 +2673,11 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
     document.body.appendChild(ovReg);
     ovReg.addEventListener('click', function (e) { if (e.target === ovReg || e.target.closest('.ct-close')) ovReg.classList.remove('open'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ovReg.classList.remove('open'); });
-    function abrirRegistro(proy, nom, edad) {
+    function abrirRegistro(proy, nom, edad, resultado) {
         var m = curvaDeRegistro(proy, nom, edad);
         if (!m) return;
-        ovReg.querySelector('#ctRegResumen').textContent = proy + " · f'c " + num(nom, 1) + ' MPa · ' + num(edad, 0) + ' días' + (m.n > 1 ? ' · ' + m.n + ' curvas para este f\u2019c: se usa la de menor valor' : '');
-        ovReg.querySelector('#ctRegCuerpo').innerHTML = '<section class="ct-grupo"><h3>' + titulo(m.g) + '</h3>' + grafica(m.g, { edad: edad, val: m.val }) + '<div class="ct-scroll">' + tablaHtml(m.g, edad) + '</div></section>';
+        ovReg.querySelector('#ctRegResumen').textContent = proy + " · f'c " + num(nom, 1) + ' MPa · ' + num(edad, 0) + ' días' + (isFinite(resultado) ? ' · resultado ' + num(resultado, 2) + ' MPa' : '') + (m.n > 1 ? ' · ' + m.n + ' curvas para este f\u2019c: se usa la de menor valor' : '');
+        ovReg.querySelector('#ctRegCuerpo').innerHTML = '<section class="ct-grupo"><h3>' + titulo(m.g) + '</h3>' + grafica(m.g, { edad: edad, val: m.val }, isFinite(resultado) ? { edad: edad, val: resultado } : null) + '<div class="ct-scroll">' + tablaHtml(m.g, edad, resultado) + '</div></section>';
         ovReg.classList.add('open');
         var hl = ovReg.querySelector('.ct-hl');
         var box = ovReg.querySelector('.ct-scroll');
@@ -2687,7 +2694,7 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
             function n(v) { return parseFloat(String(v).replace(',', '.')); }
             var teo = celda('resistencia teórica (mpa)');
             if (!teo) return;
-            abrirRegistro(celda('proyecto'), n(celda("f'c (mpa)")), Math.round(n(celda('edad (días)'))));
+            abrirRegistro(celda('proyecto'), n(celda("f'c (mpa)")), Math.round(n(celda('edad (días)'))), n(celda('resultado (mpa)') || celda('resistencia (mpa)')));
         });
     }
     ['dataTableConsolidado', 'dataTableAlertas'].forEach(cableTabla);
@@ -2897,4 +2904,4 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
     </script>
 </body>
 </html>
-<!-- Generated: 2026-12-09T18:04:23.271512 -->
+<!-- Generated: 2026-12-09T18:11:17.669984 -->
