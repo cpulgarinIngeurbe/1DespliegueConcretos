@@ -9,7 +9,7 @@
     <script>
         // Anti-cache: en cada carga limpia caches/service workers y verifica que esta sea la ULTIMA version publicada.
         (function () {
-            var BUILD_ID = "20261209132024";
+            var BUILD_ID = "20261209132540";
             window.BUILD_ID = BUILD_ID; // lo usa el encabezado para mostrar la hora de sincronización
             try {
                 if ('serviceWorker' in navigator) {
@@ -2539,7 +2539,7 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
             try {
                 var d = new Date(Date.UTC(+b.slice(0, 4), +b.slice(4, 6) - 1, +b.slice(6, 8), +b.slice(8, 10), +b.slice(10, 12), +b.slice(12, 14)));
                 var hora = new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', hour: 'numeric', minute: '2-digit', hour12: true }).format(d).replace(/ | /g, ' ');
-                f.textContent += ' · Sincronizado ' + hora + ' (hora Colombia)';
+                f.textContent += ' · Sincronizado ' + hora;
             } catch (e) { }
         }
         top.appendChild(f);
@@ -2631,4 +2631,4 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
     </script>
 </body>
 </html>
-<!-- Generated: 2026-12-09T13:20:37.114559 -->
+<!-- Generated: 2026-12-09T13:25:50.388836 -->
