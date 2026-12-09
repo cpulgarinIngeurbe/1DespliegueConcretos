@@ -377,12 +377,120 @@ jobs:
 
         shell: python
 
+      - name: Informe diario Supervisión Técnica (1.ª corrida del día)
+        if: always()
+        env:
+          TENANT_ID: ${{ secrets.TENANT_ID }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          TODOS_SECRETS: ${{ toJSON(secrets) }}
+          CORREO_PRUEBA: ${{ inputs.correo_prueba }}
+        run: |
+          import requests, base64, os, re, json, tempfile
+          import pandas as pd
+          from datetime import datetime, timedelta
+
+          PROYECTOS = ['FLORA', 'TERRA', 'NATIVA', 'VIALE', 'ALBURA', 'VENTO', 'ALCAZAR', 'TREZE', 'ZENTO', 'PIAZZA']
+          CONTROL = '.github/data/supervision_enviado.csv'
+          HOJAS = [('Alertas Incumplimientos', 'desplegable/Incumplimientos.xlsx'),
+                   ('Control 28 días', 'desplegable/ConsolidadoAlertas.xlsx'),
+                   ('Consolidado', 'desplegable/Consolidado.xlsx')]
+          ahora = datetime.now() - timedelta(hours=5)   # hora Colombia
+          hoy = ahora.strftime('%Y-%m-%d')
+          prueba = (os.getenv('CORREO_PRUEBA') or '').strip()
+
+          def clave(nombre):
+              texto = str(nombre).upper()
+              for c in PROYECTOS:
+                  if re.search(r'\b' + c + r'\b', texto):
+                      return c
+              return texto.strip()
+
+          # Destinatarios: CORREOSUPERVISION_<P> (y CORREOSUPERVISION1_<P>...; admite varios separados por , o ;)
+          patron = re.compile(r'^CORREOSUPERVISION(\d*)_(.+)$')
+          destinos = {c: [] for c in PROYECTOS}
+          for nombre, valor in json.loads(os.getenv('TODOS_SECRETS') or '{}').items():
+              m = patron.match(nombre.upper())
+              if m and m.group(2) in destinos:
+                  for c in re.split(r'[;,\s]+', str(valor or '')):
+                      if c and '@' in c and c.lower() not in [x.lower() for x in destinos[m.group(2)]]:
+                          destinos[m.group(2)].append(c)
+          print('[*] Proyectos con correo de Supervisión:', [c for c in PROYECTOS if destinos[c]])
+
+          enviados = set()
+          if os.path.exists(CONTROL):
+              enviados = {l.strip() for l in open(CONTROL, encoding='utf-8') if l.strip()}
+          pendientes = [c for c in PROYECTOS if destinos[c] and (prueba or f'{hoy},{c}' not in enviados)]
+          if not pendientes:
+              print('[*] Nada pendiente hoy (ya enviado o sin correos configurados)')
+              raise SystemExit(0)
+
+          datos = {}
+          for hoja, ruta in HOJAS:
+              df = pd.read_excel(ruta)
+              df['_CLAVE'] = df['Proyecto'].apply(clave)
+              datos[hoja] = df
+              print(f'  [+] {hoja}: {len(df)} filas')
+
+          tr = requests.post(f"https://login.microsoftonline.com/{os.getenv('TENANT_ID')}/oauth2/v2.0/token", data={
+              'grant_type': 'client_credentials', 'client_id': os.getenv('CLIENT_ID'),
+              'client_secret': os.getenv('CLIENT_SECRET'), 'scope': 'https://graph.microsoft.com/.default'})
+          if tr.status_code != 200:
+              print('[!] No se obtuvo token'); raise SystemExit(1)
+          headers = {'Authorization': 'Bearer ' + tr.json()['access_token'], 'Content-Type': 'application/json'}
+          logo = 'https://raw.githubusercontent.com/cpulgarinIngeurbe/1DespliegueConcretos/main/Visuales/inge.png'
+          fallos = 0
+          for c in pendientes:
+              partes = {h: d[d['_CLAVE'] == c].drop(columns=['_CLAVE']) for h, d in datos.items()}
+              if not any(len(p) for p in partes.values()):
+                  print(f'  [*] {c}: sin datos, se omite'); continue
+              with tempfile.NamedTemporaryFile(suffix='.xlsx', delete=False) as tmp:
+                  ruta_tmp = tmp.name
+              with pd.ExcelWriter(ruta_tmp, engine='openpyxl') as w:
+                  for h, p in partes.items():
+                      p.to_excel(w, sheet_name=h, index=False)
+                      ws = w.sheets[h]
+                      ws.freeze_panes = 'A2'
+                      for col in ws.columns:
+                          ancho = max((len(str(x.value)) for x in col[:200] if x.value is not None), default=8)
+                          ws.column_dimensions[col[0].column_letter].width = min(max(ancho + 2, 10), 45)
+              contenido = base64.b64encode(open(ruta_tmp, 'rb').read()).decode()
+              os.unlink(ruta_tmp)
+              filas = ''.join(f'<tr><td style="padding:4px 12px">{h}</td><td style="padding:4px 12px;text-align:right"><b>{len(p)}</b></td></tr>' for h, p in partes.items())
+              html = (f'<div style="font-family:Segoe UI,Arial,sans-serif;color:#333"><img src="{logo}" height="48"><br>'
+                      f'<h3 style="color:#2d5a3d">Informe diario de resistencia de concretos - {c}</h3>'
+                      f'<p>Información del proyecto con corte al {ahora.strftime("%d-%m-%Y %H:%M")} (hora Colombia). '
+                      f'El archivo adjunto tiene tres hojas:</p>'
+                      f'<table style="border-collapse:collapse;border:1px solid #ccc">{filas}</table>'
+                      f'<p style="color:#888;font-size:12px">Envío automático de INGEURBE.</p></div>')
+              payload = {'message': {
+                  'subject': f'Informe diario Supervisión Técnica - {c} - {ahora.strftime("%d-%m-%Y")}',
+                  'body': {'contentType': 'HTML', 'content': html},
+                  'toRecipients': [{'emailAddress': {'address': a}} for a in ([prueba] if prueba else destinos[c])],
+                  'attachments': [{'@odata.type': '#microsoft.graph.fileAttachment',
+                                   'name': f'Informe_{c}_{ahora.strftime("%Y%m%d")}.xlsx', 'contentBytes': contenido}]},
+                  'saveToSentItems': True}
+              r = requests.post(f"https://graph.microsoft.com/v1.0/users/{os.getenv('MAIL_FROM')}/sendMail", json=payload, headers=headers)
+              if r.status_code in (200, 202):
+                  print(f'  [+] {c}: enviado a {1 if prueba else len(destinos[c])} destinatario(s)')
+                  if not prueba:
+                      enviados.add(f'{hoy},{c}')
+              else:
+                  print(f'  [!] {c}: error {r.status_code}'); fallos += 1
+          if not prueba:
+              recientes = sorted(l for l in enviados if l[:10] >= (ahora - timedelta(days=7)).strftime('%Y-%m-%d'))
+              os.makedirs('.github/data', exist_ok=True)
+              open(CONTROL, 'w', encoding='utf-8', newline='\n').write(''.join(l + '\n' for l in recientes))
+          raise SystemExit(1 if fallos else 0)
+        shell: python
+
       - name: Guardar control de enviados en repositorio
         if: always() && !inputs.correo_prueba
         run: |
           git config user.email "sistema@ingeurbe.com.co"
           git config user.name "Sistema INGEURBE"
-          git add .github/data/enviados.csv
+          git add -A .github/data
           if git diff --cached --quiet; then
             echo "[*] Sin cambios en el control de registros"
           else
