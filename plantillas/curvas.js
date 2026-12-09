@@ -74,11 +74,11 @@
         return o + '</svg>';
     }
 
-    function tablaHtml(g, edadMarca, resultado) {
+    function tablaHtml(g, edadMarca, resultado, nominal) {
         var conRes = resultado != null && isFinite(resultado);
-        return '<table class="ct-tabla"><thead><tr><th>Proyecto</th><th>Código</th><th>Producto</th><th>Resistencia final esperada (MPa)</th><th>Edad (días)</th><th>Resistencia teórica (MPa)</th>' + (conRes ? '<th>Resultado (MPa)</th>' : '') + '</tr></thead><tbody>' +
+        return '<table class="ct-tabla"><thead><tr><th>Proyecto</th><th>Código</th><th>Producto</th><th>Resistencia final esperada (MPa)</th><th>Edad (días)</th><th>Resistencia teórica (MPa)</th>' + (conRes ? "<th>f'c (MPa)</th><th>Resultado (MPa)</th>" : '') + '</tr></thead><tbody>' +
             g.filas.map(function (r) {
-                return '<tr' + (edadMarca != null && Math.round(Number(r[K_ED])) === edadMarca ? ' class="ct-hl"' : '') + '><td>' + esc(r[K_PY] || '—') + '</td><td>' + esc(r[K_CO] || '—') + '</td><td>' + esc(r[K_PR] || '—') + '</td><td>' + num(r[K_FC], 1) + '</td><td>' + num(r[K_ED], 0) + '</td><td>' + num(r[K_TE], 2) + '</td>' + (conRes ? '<td>' + (edadMarca != null && Math.round(Number(r[K_ED])) === edadMarca ? num(resultado, 2) : '') + '</td>' : '') + '</tr>';
+                return '<tr' + (edadMarca != null && Math.round(Number(r[K_ED])) === edadMarca ? ' class="ct-hl"' : '') + '><td>' + esc(r[K_PY] || '—') + '</td><td>' + esc(r[K_CO] || '—') + '</td><td>' + esc(r[K_PR] || '—') + '</td><td>' + num(r[K_FC], 1) + '</td><td>' + num(r[K_ED], 0) + '</td><td>' + num(r[K_TE], 2) + '</td>' + (conRes ? (edadMarca != null && Math.round(Number(r[K_ED])) === edadMarca ? '<td>' + num(nominal, 1) + '</td><td>' + num(resultado, 2) + '</td>' : '<td></td><td></td>') : '') + '</tr>';
             }).join('') + '</tbody></table>';
     }
 
@@ -112,7 +112,7 @@
         var m = curvaDeRegistro(proy, nom, edad);
         if (!m) return;
         ovReg.querySelector('#ctRegResumen').textContent = proy + " · f'c " + num(nom, 1) + ' MPa · ' + num(edad, 0) + ' días' + (isFinite(resultado) ? ' · resultado ' + num(resultado, 2) + ' MPa' : '') + (m.n > 1 ? ' · ' + m.n + ' curvas para este f\u2019c: se usa la de menor valor' : '');
-        ovReg.querySelector('#ctRegCuerpo').innerHTML = '<section class="ct-grupo"><h3>' + titulo(m.g) + '</h3>' + grafica(m.g, { edad: edad, val: m.val }, isFinite(resultado) ? { edad: edad, val: resultado } : null) + '<div class="ct-scroll">' + tablaHtml(m.g, edad, resultado) + '</div></section>';
+        ovReg.querySelector('#ctRegCuerpo').innerHTML = '<section class="ct-grupo"><h3>' + titulo(m.g) + '</h3>' + grafica(m.g, { edad: edad, val: m.val }, isFinite(resultado) ? { edad: edad, val: resultado } : null) + '<div class="ct-scroll">' + tablaHtml(m.g, edad, resultado, nom) + '</div></section>';
         ovReg.classList.add('open');
         var hl = ovReg.querySelector('.ct-hl');
         var box = ovReg.querySelector('.ct-scroll');
