@@ -107,3 +107,5 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
 .br-name { display: block; margin-top: 5px; font-size: 8px; font-weight: 600; color: #5f6150; }
 @keyframes br-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .br-col i { animation: none; } }
+/* Incumplimientos a 28 y 56 días: rojo intenso pero legible */
+td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0a !important; font-weight: 700; }

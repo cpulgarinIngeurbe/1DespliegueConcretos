@@ -1,6 +1,12 @@
 // ===== Tema visual: encabezado con titular animado e indicadores =====
 (function () {
     'use strict';
+
+    // Rojo más intenso en rotura a 28 y 56 días (la celda ya viene marcada como incumplimiento)
+    window.marcarFuerte = function (td, row) {
+        var e = Number(row && row['Edad (días)']);
+        if (e === 28 || e === 56) td.classList.add('red-fuerte');
+    };
     var header = document.querySelector('.app-header');
     var title = header && header.querySelector('.app-header-title');
     if (!title || header.querySelector('.ig-kpis')) return;

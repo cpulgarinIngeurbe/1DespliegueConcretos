@@ -18,6 +18,16 @@
         if (/Cumplimiento/.test(dd.id)) return cumplimientoSeleccionados;
         return proyectosSeleccionados;
     }
+    // Desplegables de proyecto: llevan la opción "Todos" como primera
+    function esDeProyectos(dd) { return /^filterDropdown(Consolidado|Alertas|Incumplimientos)$/.test(dd.id); }
+    function esTodos(q) { return !q || (q.length >= 3 && 'todos'.indexOf(q) === 0); }
+    function seleccionarTodos(dd) {
+        var nombres = casillas(dd).map(function (x) { return x.value; });
+        if (!nombres.length) return;
+        dd.classList.remove('open');
+        proyectosSeleccionados = nombres;
+        actualizarTodosFiltros();
+    }
     function agregarBuscador(dd) {
         if (dd.querySelector(':scope > .filter-search')) return;
         if (!dd.querySelector('.filter-option')) return;
@@ -31,6 +41,7 @@
             var q = normalizar(inp.value.trim());
             dd.querySelectorAll('.filter-option').forEach(function (o) {
                 o.style.display = !q || normalizar(o.textContent).indexOf(q) >= 0 ? '' : 'none';
+                if (o.classList.contains('filter-todos')) o.style.display = esTodos(q) ? '' : 'none';
             });
         });
         inp.addEventListener('click', function (e) { e.stopPropagation(); });
@@ -38,6 +49,7 @@
         inp.addEventListener('keydown', function (e) {
             if (e.key !== 'Enter') return;
             e.preventDefault();
+            if (esDeProyectos(dd) && esTodos(normalizar(inp.value.trim()))) return seleccionarTodos(dd);
             var todas = casillas(dd);
             var vis = todas.filter(function (x) { return x.parentNode.style.display !== 'none'; });
             if (!vis.length) return;
@@ -47,6 +59,13 @@
         });
         box.appendChild(inp);
         dd.insertBefore(box, dd.firstChild);
+        if (esDeProyectos(dd)) {
+            var t = document.createElement('div');
+            t.className = 'filter-option filter-todos';
+            t.innerHTML = '<label class="filter-option-label">Todos</label>';
+            t.addEventListener('click', function (e) { e.stopPropagation(); seleccionarTodos(dd); });
+            box.after(t);
+        }
     }
     document.querySelectorAll('.filter-dropdown').forEach(function (dd) {
         agregarBuscador(dd);

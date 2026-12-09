@@ -250,6 +250,15 @@ jobs:
           tema_css = leer_plantilla('tema.css')
           tema_js = leer_plantilla('tema.js')
           barras_js = leer_plantilla('barras.js')
+          curvas_js = leer_plantilla('curvas.js')
+
+          # Curvas teóricas cargadas con la herramienta local (Estandar/CurvasTeoricas.csv)
+          curvas_json = '[]'
+          try:
+              if os.path.exists('Estandar/CurvasTeoricas.csv'):
+                  curvas_json = pd.read_csv('Estandar/CurvasTeoricas.csv', encoding='utf-8-sig').fillna('').to_json(orient='records', force_ascii=False).replace('</', '<\\/')
+          except Exception as e:
+              print(f'[!] No se pudieron leer las curvas teóricas: {e}')
 
           html = f"""<!DOCTYPE html>
           <html class="light" lang="es">
@@ -1474,8 +1483,8 @@ jobs:
 
                                   td.textContent = valor;
 
-                                  if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative');
-                                  if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative');
+                                  if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
+                                  if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
                                   if (header === 'Resistencia (MPa)' && valor !== '') {{
                                       const res = parseFloat(valor);
                                       const resTeor = parseFloat(row['Resistencia Teórica (MPa)'] || 0);
@@ -1568,12 +1577,12 @@ jobs:
 
                                   td.textContent = valor;
 
-                                  if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative');
-                                  if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative');
+                                  if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
+                                  if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
                                   if (header === 'Resistencia Mínima (MPa)' && valor !== '') {{
                                       const resMin = parseFloat(valor);
                                       const res = parseFloat(row['Resistencia (MPa)'] || 0);
-                                      if (!isNaN(resMin) && !isNaN(res) && resMin >= res) td.classList.add('red-negative');
+                                      if (!isNaN(resMin) && !isNaN(res) && resMin >= res) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
                                   }}
 
                                   const columnasVerdes = ['Edad (días)', 'Resistencia nominal (MPa)', 'Resistencia (MPa)', 'Resistencia Teórica (MPa)'];
@@ -1660,14 +1669,14 @@ jobs:
 
                                   td.textContent = valor;
 
-                                  if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative');
-                                  if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative');
+                                  if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
+                                  if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
                                   if (header === 'Resistencia Mínima (MPa)' && valor !== '') {{
                                       const resMin = parseFloat(valor);
                                       const resPromedio = parseFloat(row['Resistencia Promedio (MPa)'] || 0);
                                       if (!isNaN(resMin) && !isNaN(resPromedio)) {{
                                           if (resMin > resPromedio) {{
-                                              td.classList.add('red-negative');  // ROJO: Incumplimiento (Res.Min > Res.Promedio)
+                                              td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));  // ROJO: Incumplimiento (Res.Min > Res.Promedio)
                                           }} else {{
                                               td.classList.add('green-bg');  // VERDE: Cumple (Res.Min <= Res.Promedio)
                                           }}
@@ -1679,7 +1688,7 @@ jobs:
                                       const fc = parseFloat(row['Resistencia nominal (MPa)'] || 0);
                                       if (!isNaN(promedioMovil) && !isNaN(fc)) {{
                                           if (promedioMovil < fc) {{
-                                              td.classList.add('red-negative');  // ROJO: Incumplimiento (Prom.Móvil < f'c)
+                                              td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));  // ROJO: Incumplimiento (Prom.Móvil < f'c)
                                           }} else {{
                                               td.classList.add('green-bg');  // VERDE: Cumple (Prom.Móvil >= f'c)
                                           }}
@@ -2243,6 +2252,12 @@ jobs:
               </script>
               <script>
           {filtros_js}
+              </script>
+              <script>
+              window.CURVAS_TEORICAS = {curvas_json};
+              </script>
+              <script>
+          {curvas_js}
               </script>
               <script>
           {tema_js}

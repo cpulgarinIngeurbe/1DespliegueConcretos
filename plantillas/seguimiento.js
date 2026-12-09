@@ -168,7 +168,7 @@
 
     function construirDropdown() {
         var h = '<div class="sg-search"><input type="text" placeholder="Escribir y pulsar Enter..." autocomplete="off"></div>';
-        h += '<div class="sg-opt sg-all"><input type="checkbox" id="sgChkAll" data-all="1"><label for="sgChkAll">Seleccionar todos</label></div>';
+        h += '<div class="sg-opt sg-all"><input type="checkbox" id="sgChkAll" data-all="1"><label for="sgChkAll">Todos</label></div>';
         proyectos.forEach(function (p, i) {
             h += '<div class="sg-opt" data-name="' + esc(p) + '"><input type="checkbox" id="sgChk' + i + '" data-p="' + esc(p) + '">' +
                 '<label for="sgChk' + i + '">' + esc(p) + '</label></div>';
@@ -196,6 +196,8 @@
         inp.addEventListener('keydown', function (e) {
             if (e.key !== 'Enter') return;
             e.preventDefault();
+            var q = norm(inp.value.trim());
+            if (!q || (q.length >= 3 && 'todos'.indexOf(q) === 0)) { dd.classList.remove('open'); return aplicarProyectos(proyectos.slice()); }
             var nombres = visibles().map(function (o) { return o.getAttribute('data-name'); });
             if (!nombres.length) return;
             dd.classList.remove('open');
