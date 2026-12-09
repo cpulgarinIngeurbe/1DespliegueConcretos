@@ -44,7 +44,7 @@
             try {
                 var d = new Date(Date.UTC(+b.slice(0, 4), +b.slice(4, 6) - 1, +b.slice(6, 8), +b.slice(8, 10), +b.slice(10, 12), +b.slice(12, 14)));
                 var hora = new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', hour: 'numeric', minute: '2-digit', hour12: true }).format(d).replace(/ | /g, ' ');
-                f.textContent += ' · Sincronizado ' + hora + ' (hora Colombia)';
+                f.textContent += ' · Sincronizado ' + hora;
             } catch (e) { }
         }
         top.appendChild(f);
