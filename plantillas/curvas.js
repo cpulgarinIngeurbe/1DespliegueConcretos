@@ -118,21 +118,42 @@
         var box = ovReg.querySelector('.ct-scroll');
         if (hl && box) box.scrollTop = Math.max(0, hl.offsetTop - box.clientHeight / 2 + hl.offsetHeight / 2);
     }
-    function cableTabla(id) {
+    function mensajeSinCurva(proy, nom, edad) {
+        ovReg.querySelector('#ctRegResumen').textContent = proy + " · f'c " + num(nom, 1) + ' MPa · ' + num(edad, 0) + ' días';
+        ovReg.querySelector('#ctRegCuerpo').innerHTML = '<p class="ct-vacio">Este registro no tiene Resistencia Teórica: no hay una curva de ' + esc(proy || 'este proyecto') + " con f'c cercano a " + num(nom, 1) + ' MPa para ' + num(edad, 0) + ' días.</p>';
+        ovReg.classList.add('open');
+    }
+    // evento: 'click' (Consolidado, Alertas) o 'dblclick' (Incumplimientos, donde el clic ya despliega el detalle)
+    function cableTabla(id, evento, buscarResultado) {
         var t = document.getElementById(id);
         if (!t || !datos.length) return;
-        t.addEventListener('click', function (e) {
+        t.addEventListener(evento, function (e) {
             var tr = e.target.closest('tbody tr');
-            if (!tr || (window.getSelection && String(window.getSelection()).length)) return;
+            if (!tr || tr.classList.contains('row-expandida')) return;
+            if (evento === 'click' && window.getSelection && String(window.getSelection()).length) return;
             var hs = Array.prototype.map.call(t.querySelectorAll('thead th'), function (h) { return h.textContent.trim().toLowerCase(); });
             function celda(n) { var i = hs.indexOf(n); return i >= 0 && tr.children[i] ? tr.children[i].textContent.trim() : ''; }
             function n(v) { return parseFloat(String(v).replace(',', '.')); }
-            var teo = celda('resistencia teórica (mpa)');
-            if (!teo) return;
-            abrirRegistro(celda('proyecto'), n(celda("f'c (mpa)")), Math.round(n(celda('edad (días)'))), n(celda('resultado (mpa)') || celda('resistencia (mpa)')));
+            var proy = celda('proyecto'), nom = n(celda("f'c (mpa)")), edad = Math.round(n(celda('edad (días)')));
+            var res = n(celda('resultado (mpa)') || celda('resistencia (mpa)'));
+            if (!isFinite(res) && buscarResultado) res = buscarResultado(proy, celda('muestra n°'), edad);
+            if (evento === 'dblclick' && window.getSelection) window.getSelection().removeAllRanges();
+            if (!celda('resistencia teórica (mpa)')) { if (evento === 'dblclick') mensajeSinCurva(proy, nom, edad); return; }
+            abrirRegistro(proy, nom, edad, res);
         });
     }
-    ['dataTableConsolidado', 'dataTableAlertas'].forEach(cableTabla);
+    // En Incumplimientos las columnas de resultado están ocultas: se busca el registro en los datos de la pestaña
+    function resultadoDeIncumplimiento(proy, muestra, edad) {
+        try {
+            var f = datosIncumplimientos.filter(function (r) {
+                return String(r['Proyecto']).trim() === proy && String(r['Cilindro N°']).trim() === muestra && Math.round(Number(r['Edad (días)'])) === edad;
+            })[0];
+            return f ? parseFloat(f['Resistencia (MPa)']) : NaN;
+        } catch (err) { return NaN; }
+    }
+    cableTabla('dataTableConsolidado', 'click');
+    cableTabla('dataTableAlertas', 'click');
+    cableTabla('dataTableIncumplimientos', 'dblclick', resultadoDeIncumplimiento);
 
     function pintar() {
         vistaEl.innerHTML = [['grafica', 'Gráfica'], ['tabla', 'Tabla'], ['ambas', 'Ambas']].map(function (v) { return '<button class="ct-chip' + (vista === v[0] ? ' on' : '') + '" data-v="' + v[0] + '">' + v[1] + '</button>'; }).join('');

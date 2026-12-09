@@ -1429,6 +1429,12 @@ jobs:
                       return mapeo[nombreOriginal] || nombreOriginal;
                   }}
 
+                  // Rojo claro: el resultado es menor que la Resistencia Teórica (curvas teóricas). Sin teórica no hay color.
+                  function bajoTeorico(row) {{
+                      const r = parseFloat(row['Resistencia (MPa)']), t = parseFloat(row['Resistencia Teórica (MPa)']);
+                      return !isNaN(r) && !isNaN(t) && r < t;
+                  }}
+
                   // Función para generar tabla de Consolidado
                   function generarTabla(datos, conDelay = false, datosCompletos = null) {{
                       const thead = dataTableConsolidado.querySelector('thead');
@@ -1483,8 +1489,8 @@ jobs:
 
                                   td.textContent = valor;
 
-                                  if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
-                                  if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
+                                  if ((header === 'Diferencia (MPa)') && valor !== '' && bajoTeorico(row)) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
+                                  if ((header === 'Resistencia (%)') && valor !== '' && bajoTeorico(row)) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
                                   if (header === 'Resistencia (MPa)' && valor !== '') {{
                                       const res = parseFloat(valor);
                                       const resTeor = parseFloat(row['Resistencia Teórica (MPa)'] || 0);
@@ -1577,8 +1583,8 @@ jobs:
 
                                   td.textContent = valor;
 
-                                  if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
-                                  if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
+                                  if ((header === 'Diferencia (MPa)') && valor !== '' && bajoTeorico(row)) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
+                                  if ((header === 'Resistencia (%)') && valor !== '' && bajoTeorico(row)) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
                                   if (header === 'Resistencia Mínima (MPa)' && valor !== '') {{
                                       const resMin = parseFloat(valor);
                                       const res = parseFloat(row['Resistencia (MPa)'] || 0);
@@ -1669,8 +1675,8 @@ jobs:
 
                                   td.textContent = valor;
 
-                                  if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
-                                  if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
+                                  if ((header === 'Diferencia (MPa)') && valor !== '' && bajoTeorico(row)) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
+                                  if ((header === 'Resistencia (%)') && valor !== '' && bajoTeorico(row)) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
                                   if (header === 'Resistencia Mínima (MPa)' && valor !== '') {{
                                       const resMin = parseFloat(valor);
                                       const resPromedio = parseFloat(row['Resistencia Promedio (MPa)'] || 0);
