@@ -319,40 +319,40 @@ jobs:
               print(f'  [!] Primera ejecución: todos los registros marcados como NUEVO')
               print(f'  [+] Registros NUEVOS: {len(df_unificado)}')
 
-          # Inner Join con Curvas.xlsx para agregar "Resistencia Teórica (MPa)"
-          print(f'\n[*] Realizando Inner Join con Curvas.xlsx...')
-          archivo_curvas = os.path.join("Estandar", "Curvas.xlsx")
-
+          # Resistencia Teórica (MPa) desde Estandar/CurvasTeoricas.csv (herramienta de curvas teóricas):
+          # mismo Proyecto + f'c (resistencia final esperada ≈ nominal, tolerancia 0,6 MPa) + Edad (días);
+          # si hay varias curvas para ese f'c, se toma la menor resistencia teórica a esa edad.
+          print(f'\n[*] Asignando Resistencia Teórica desde CurvasTeoricas.csv...')
+          archivo_curvas = os.path.join("Estandar", "CurvasTeoricas.csv")
+          df_unificado = df_unificado.drop(columns=['Resistencia Teórica (MPa)'], errors='ignore')
+          df_unificado['Resistencia Teórica (MPa)'] = float('nan')
           if os.path.exists(archivo_curvas):
               try:
-                  df_curvas = pd.read_excel(archivo_curvas)
-
-                  if 'Llave' in df_curvas.columns and 'Llave' in df_unificado.columns:
-                      # Verificar si existe la columna "Resistencia Teórica (MPa)" en Curvas
-                      if 'Resistencia Teórica (MPa)' in df_curvas.columns:
-                          # Seleccionar solo las columnas necesarias de Curvas
-                          df_curvas_join = df_curvas[['Llave', 'Resistencia Teórica (MPa)']].copy()
-
-                          # Realizar el merge (inner join)
-                          registros_antes = len(df_unificado)
-                          df_unificado = df_unificado.merge(
-                              df_curvas_join,
-                              on='Llave',
-                              how='left'
-                          )
-
-                          coincidencias = df_unificado['Resistencia Teórica (MPa)'].notna().sum()
-                          print(f'  [+] ✅ Join completado exitosamente')
-                          print(f'  [+] Registros totales: {registros_antes}')
-                          print(f'  [+] Registros con coincidencia: {coincidencias}')
-                      else:
-                          print(f'  [!] Advertencia: Columna "Resistencia Teórica (MPa)" no encontrada en Curvas.xlsx')
-                  else:
-                      print(f'  [!] Advertencia: Columna "Llave" no encontrada en uno de los archivos')
+                  cv = pd.read_csv(archivo_curvas, encoding='utf-8-sig')
+                  cv = cv.rename(columns={'Resistencia final esperada (MPa)': 'fc_curva', 'Edad (días)': 'edad_i', 'Resistencia teórica (MPa)': 'teorica'})
+                  cv = cv[['Proyecto', 'fc_curva', 'edad_i', 'teorica']].dropna()
+                  cv['edad_i'] = cv['edad_i'].round()
+                  cv = cv.groupby(['Proyecto', 'fc_curva', 'edad_i'], as_index=False)['teorica'].min()
+                  fcs_por_proy = cv.groupby('Proyecto')['fc_curva'].unique().to_dict()
+                  def _fc_curva(proy, nom):
+                      fcs = fcs_por_proy.get(proy)
+                      if fcs is None or pd.isna(nom):
+                          return float('nan')
+                      mejor = min(fcs, key=lambda f: abs(f - nom))
+                      return mejor if abs(mejor - nom) <= 0.6 else float('nan')
+                  tmp = df_unificado[['Proyecto', 'Resistencia nominal (MPa)', 'Edad (días)']].copy()
+                  mapa = {k: _fc_curva(*k) for k in tmp[['Proyecto', 'Resistencia nominal (MPa)']].drop_duplicates().itertuples(index=False, name=None)}
+                  tmp['fc_curva'] = [mapa[k] for k in zip(tmp['Proyecto'], tmp['Resistencia nominal (MPa)'])]
+                  tmp['edad_i'] = tmp['Edad (días)'].round()
+                  tmp = tmp.merge(cv, on=['Proyecto', 'fc_curva', 'edad_i'], how='left')
+                  df_unificado['Resistencia Teórica (MPa)'] = tmp['teorica'].values
+                  con = df_unificado['Resistencia Teórica (MPa)'].notna()
+                  print(f'  [+] ✅ Registros con teórica: {con.sum()} de {len(df_unificado)}')
+                  print('  [+] Por proyecto: ' + ', '.join(f'{k}={v}' for k, v in con.groupby(df_unificado['Proyecto']).sum().items()))
               except Exception as e:
-                  print(f'  [!] Error al procesar Curvas.xlsx: {str(e)}')
+                  print(f'  [!] Error al procesar CurvasTeoricas.csv: {str(e)}')
           else:
-              print(f'  [!] Advertencia: Archivo Curvas.xlsx no encontrado en carpeta Estandar')
+              print(f'  [!] Advertencia: Estandar/CurvasTeoricas.csv no encontrado')
 
           # Crear columna "Diferencia (MPa)" = Resistencia (MPa) - Resistencia nominal (MPa)
           print(f'\n[*] Creando columna "Diferencia (MPa)"...')
