@@ -27,3 +27,14 @@
 .ct-tabla td { padding: 4px 8px; border-bottom: 1px solid #eee; }
 .ct-tabla tbody tr:nth-child(even) td { background: #f6f8ee; }
 .ct-vacio { padding: 22px 8px; text-align: center; color: #5A8C3A; font-size: 10px; }
+.ct-svg { width: 100%; height: auto; display: block; margin: 2px 0 6px; }
+.ct-grid { stroke: #e5e2dd; stroke-width: 1; }
+.ct-eje { font-size: 9px; fill: #4B4F1D; font-family: inherit; }
+.ct-meta { stroke: #5A8C3A; stroke-width: 1; stroke-dasharray: 4 3; }
+.ct-metat { fill: #5A8C3A; font-weight: 600; }
+.ct-area { fill: rgba(163, 198, 16, .18); }
+.ct-linea { fill: none; stroke: #4B4F1D; stroke-width: 2; stroke-linejoin: round; }
+.ct-pt { fill: #fff; stroke: #4B4F1D; stroke-width: 1.5; }
+.ct-pt.k { fill: #A3C610; }
+.ct-val { font-size: 9px; font-weight: 700; fill: #4B4F1D; }
+.ct-modal { width: min(720px, 100%); }

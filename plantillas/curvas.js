@@ -16,6 +16,7 @@
     var selProy = [];
     var resistencias = Array.from(new Set(claves.map(function (k) { return grupos[k].fc; })));
     var seleccion = [];
+    var vista = 'grafica';
 
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function num(v, d) { return Number(v).toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -27,11 +28,40 @@
         '<div class="ct-head"><div><h2>Curvas teóricas</h2><span id="ctResumen"></span></div><button class="ct-close" aria-label="Cerrar">&times;</button></div>' +
         '<div class="ct-filtros"><span>Proyecto</span><div id="ctChipsP"></div></div>' +
         '<div class="ct-filtros"><span>Resistencia final esperada</span><div id="ctChips"></div></div>' +
+        '<div class="ct-filtros"><span>Vista</span><div id="ctVista"></div></div>' +
         '<div class="ct-cuerpo" id="ctCuerpo"></div></div>';
     document.body.appendChild(overlay);
-    var chipsP = overlay.querySelector('#ctChipsP'), chips = overlay.querySelector('#ctChips'), cuerpo = overlay.querySelector('#ctCuerpo'), resumen = overlay.querySelector('#ctResumen');
+    var vistaEl = overlay.querySelector('#ctVista'), chipsP = overlay.querySelector('#ctChipsP'), chips = overlay.querySelector('#ctChips'), cuerpo = overlay.querySelector('#ctCuerpo'), resumen = overlay.querySelector('#ctResumen');
+
+    function grafica(g) {
+        var pts = g.filas.map(function (r) { return [Number(r[K_ED]), Number(r[K_TE])]; }).filter(function (p) { return isFinite(p[0]) && isFinite(p[1]); }).sort(function (a, b) { return a[0] - b[0]; });
+        if (!pts.length) return '';
+        var W = 560, H = 230, L = 40, Rr = 16, T = 16, B = 32, xm = Math.max.apply(null, pts.map(function (p) { return p[0]; })) || 1;
+        var ym = Math.max(g.fc, Math.max.apply(null, pts.map(function (p) { return p[1]; }))) * 1.08;
+        var paso = ym > 40 ? 10 : ym > 16 ? 5 : 2;
+        ym = Math.ceil(ym / paso) * paso;
+        function X(v) { return L + v / xm * (W - L - Rr); }
+        function Y(v) { return H - B - v / ym * (H - B - T); }
+        var o = '<svg class="ct-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Curva teórica ' + esc(g.proyecto) + ' ' + g.fc + ' MPa">';
+        for (var y = 0; y <= ym + 1e-9; y += paso) o += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(y) + '" y2="' + Y(y) + '" class="ct-grid"/><text x="' + (L - 6) + '" y="' + (Y(y) + 3) + '" class="ct-eje" text-anchor="end">' + y + '</text>';
+        var pasoX = xm > 40 ? 7 : xm > 20 ? 4 : xm > 10 ? 2 : 1;
+        for (var x = 0; x <= xm + 1e-9; x += pasoX) o += '<text x="' + X(x) + '" y="' + (H - B + 13) + '" class="ct-eje" text-anchor="middle">' + x + '</text>';
+        o += '<text x="' + ((L + W - Rr) / 2) + '" y="' + (H - 4) + '" class="ct-eje" text-anchor="middle">Edad (días)</text>' +
+            '<text transform="translate(10,' + ((T + H - B) / 2) + ') rotate(-90)" class="ct-eje" text-anchor="middle">MPa</text>' +
+            '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(g.fc) + '" y2="' + Y(g.fc) + '" class="ct-meta"/><text x="' + (L + 6) + '" y="' + (Y(g.fc) - 4) + '" class="ct-eje ct-metat" text-anchor="start">f&#39;c ' + num(g.fc, g.fc % 1 ? 1 : 0) + ' MPa</text>';
+        var linea = pts.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ');
+        o += '<polygon points="' + X(pts[0][0]).toFixed(1) + ',' + Y(0) + ' ' + linea + ' ' + X(pts[pts.length - 1][0]).toFixed(1) + ',' + Y(0) + '" class="ct-area"/><polyline points="' + linea + '" class="ct-linea"/>';
+        var clave = [3, 7, 14, 28, 56];
+        pts.forEach(function (p) {
+            var k = clave.indexOf(p[0]) >= 0;
+            o += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="' + (k ? 3.6 : 2.2) + '" class="ct-pt' + (k ? ' k' : '') + '"><title>' + num(p[0], 0) + ' días: ' + num(p[1], 2) + ' MPa</title></circle>';
+            if (k) o += '<text x="' + X(p[0]).toFixed(1) + '" y="' + (Y(p[1]) - 7).toFixed(1) + '" class="ct-val" text-anchor="middle">' + num(p[1], 1) + '</text>';
+        });
+        return o + '</svg>';
+    }
 
     function pintar() {
+        vistaEl.innerHTML = [['grafica', 'Gráfica'], ['tabla', 'Tabla'], ['ambas', 'Ambas']].map(function (v) { return '<button class="ct-chip' + (vista === v[0] ? ' on' : '') + '" data-v="' + v[0] + '">' + v[1] + '</button>'; }).join('');
         chipsP.innerHTML = '<button class="ct-chip' + (selProy.length ? '' : ' on') + '" data-p="">Todos</button>' +
             proyectos.map(function (p) { return '<button class="ct-chip' + (selProy.indexOf(p) >= 0 ? ' on' : '') + '" data-p="' + esc(p) + '">' + esc(p || '—') + '</button>'; }).join('');
         chips.innerHTML = '<button class="ct-chip' + (seleccion.length ? '' : ' on') + '" data-fc="">Todas</button>' +
@@ -46,14 +76,19 @@
         }
         cuerpo.innerHTML = visibles.map(function (k) {
             var g = grupos[k];
-            return '<section class="ct-grupo"><h3>' + esc(g.proyecto || '—') + ' · ' + num(g.fc, g.fc % 1 ? 1 : 0) + ' MPa' + (g.producto ? ' <small>' + esc(g.producto) + '</small>' : '') + '</h3>' +
-                '<table class="ct-tabla"><thead><tr><th>Proyecto</th><th>Resistencia final esperada (MPa)</th><th>Edad (días)</th><th>Resistencia teórica (MPa)</th></tr></thead><tbody>' +
+            return '<section class="ct-grupo"><h3>' + esc(g.proyecto || '—') + ' · ' + num(g.fc, g.fc % 1 ? 1 : 0) + ' MPa' + (g.producto ? ' <small>' + esc(g.producto) + '</small>' : '') + '</h3>' + (vista !== 'tabla' ? grafica(g) : '') + (vista === 'grafica' ? '</section>' : '<table class="ct-tabla"><thead><tr><th>Proyecto</th><th>Resistencia final esperada (MPa)</th><th>Edad (días)</th><th>Resistencia teórica (MPa)</th></tr></thead><tbody>' +
                 g.filas.map(function (r) {
                     return '<tr><td>' + esc(r[K_PY] || '—') + '</td><td>' + num(r[K_FC], 1) + '</td><td>' + num(r[K_ED], 0) + '</td><td>' + num(r[K_TE], 2) + '</td></tr>';
-                }).join('') + '</tbody></table></section>';
+                }).join('') + '</tbody></table></section>');
         }).join('') || '<p class="ct-vacio">Ninguna curva coincide con el filtro.</p>';
     }
 
+    vistaEl.addEventListener('click', function (e) {
+        var b = e.target.closest('.ct-chip');
+        if (!b) return;
+        vista = b.getAttribute('data-v');
+        pintar();
+    });
     chipsP.addEventListener('click', function (e) {
         var b = e.target.closest('.ct-chip');
         if (!b) return;
