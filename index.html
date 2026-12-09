@@ -9,7 +9,7 @@
     <script>
         // Anti-cache: en cada carga limpia caches/service workers y verifica que esta sea la ULTIMA version publicada.
         (function () {
-            var BUILD_ID = "20261209141851";
+            var BUILD_ID = "20261209142720";
             window.BUILD_ID = BUILD_ID; // lo usa el encabezado para mostrar la hora de sincronización
             try {
                 if ('serviceWorker' in navigator) {
@@ -80,6 +80,31 @@
 .filter-dropdown .filter-search input { width: 100%; box-sizing: border-box; padding: 5px 8px; font-size: 10px; border: 1px solid rgba(122,179,66,.6); border-radius: 3px; outline: none; }
 .filter-dropdown .filter-search input:focus { border-color: #4B4F1D; }
 .excel-btn { color: #2f7d57; border: 0.5px solid rgba(47,125,87,.55); }
+.filter-dropdown .filter-todos { cursor: pointer; font-weight: 700; color: #4B4F1D; border-bottom: 1px solid #e5e2dd; }
+.filter-dropdown .filter-todos:hover { background: #f1f6e6; }
+
+/* ===== Curvas teóricas (ventana emergente) ===== */
+.ct-overlay { position: fixed; inset: 0; background: rgba(40, 42, 18, .45); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
+.ct-overlay.open { display: flex; }
+.ct-modal { background: #fff; border-radius: 18px; width: min(760px, 100%); max-height: 86vh; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(40, 42, 18, .35); overflow: hidden; font-family: Inter, system-ui, sans-serif; }
+.ct-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 22px; background: linear-gradient(135deg, #fffefb, #f1f6e6); border-bottom: 3px solid #A3C610; }
+.ct-head h2 { margin: 0; font-size: 18px; letter-spacing: .04em; text-transform: uppercase; color: #4B4F1D; }
+.ct-head span { font-size: 11px; color: #5A8C3A; font-weight: 600; }
+.ct-close { border: 0; background: #4B4F1D; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; cursor: pointer; }
+.ct-close:hover { background: #5A8C3A; }
+.ct-filtros { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 22px; border-bottom: 1px solid #e5e2dd; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #4B4F1D; }
+#ctChips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ct-chip { border: 1px solid #A3C610; background: #fff; color: #4B4F1D; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 600; cursor: pointer; }
+.ct-chip:hover { background: #f1f6e6; }
+.ct-chip.on { background: #4B4F1D; color: #fff; border-color: #4B4F1D; }
+.ct-cuerpo { overflow: auto; padding: 8px 22px 20px; }
+.ct-grupo h3 { margin: 16px 0 6px; font-size: 14px; color: #4B4F1D; }
+.ct-grupo h3 small { font-weight: 500; color: #5A8C3A; margin-left: 6px; }
+.ct-tabla { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
+.ct-tabla th { position: sticky; top: 0; background: #4B4F1D; color: #fff; padding: 8px; font-weight: 600; border-bottom: 3px solid #A3C610; }
+.ct-tabla td { padding: 6px 8px; border-bottom: 1px solid #eee; }
+.ct-tabla tbody tr:nth-child(even) td { background: #f6f8ee; }
+.ct-vacio { padding: 28px 8px; text-align: center; color: #5A8C3A; font-size: 13px; }
 
         .selector-section { margin-bottom: 8px; }
         .selector-label { font-size: 7px; color: #4B4F1D; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 2px; display: block; }
@@ -258,6 +283,8 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
 .br-name { display: block; margin-top: 5px; font-size: 8px; font-weight: 600; color: #5f6150; }
 @keyframes br-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .br-col i { animation: none; } }
+/* Incumplimientos a 28 y 56 días: rojo intenso pero legible */
+td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0a !important; font-weight: 700; }
 
     </style>
 </head>
@@ -1381,8 +1408,8 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
 
                         td.textContent = valor;
 
-                        if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative');
-                        if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative');
+                        if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
+                        if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
                         if (header === 'Resistencia (MPa)' && valor !== '') {
                             const res = parseFloat(valor);
                             const resTeor = parseFloat(row['Resistencia Teórica (MPa)'] || 0);
@@ -1475,12 +1502,12 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
 
                         td.textContent = valor;
 
-                        if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative');
-                        if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative');
+                        if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
+                        if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
                         if (header === 'Resistencia Mínima (MPa)' && valor !== '') {
                             const resMin = parseFloat(valor);
                             const res = parseFloat(row['Resistencia (MPa)'] || 0);
-                            if (!isNaN(resMin) && !isNaN(res) && resMin >= res) td.classList.add('red-negative');
+                            if (!isNaN(resMin) && !isNaN(res) && resMin >= res) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
                         }
 
                         const columnasVerdes = ['Edad (días)', 'Resistencia nominal (MPa)', 'Resistencia (MPa)', 'Resistencia Teórica (MPa)'];
@@ -1567,14 +1594,14 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
 
                         td.textContent = valor;
 
-                        if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative');
-                        if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative');
+                        if ((header === 'Diferencia (MPa)') && valor !== '' && parseFloat(valor) <= 0) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
+                        if ((header === 'Resistencia (%)') && valor !== '' && parseFloat(valor) < 100) td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));
                         if (header === 'Resistencia Mínima (MPa)' && valor !== '') {
                             const resMin = parseFloat(valor);
                             const resPromedio = parseFloat(row['Resistencia Promedio (MPa)'] || 0);
                             if (!isNaN(resMin) && !isNaN(resPromedio)) {
                                 if (resMin > resPromedio) {
-                                    td.classList.add('red-negative');  // ROJO: Incumplimiento (Res.Min > Res.Promedio)
+                                    td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));  // ROJO: Incumplimiento (Res.Min > Res.Promedio)
                                 } else {
                                     td.classList.add('green-bg');  // VERDE: Cumple (Res.Min <= Res.Promedio)
                                 }
@@ -1586,7 +1613,7 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
                             const fc = parseFloat(row['Resistencia nominal (MPa)'] || 0);
                             if (!isNaN(promedioMovil) && !isNaN(fc)) {
                                 if (promedioMovil < fc) {
-                                    td.classList.add('red-negative');  // ROJO: Incumplimiento (Prom.Móvil < f'c)
+                                    td.classList.add('red-negative'); (window.marcarFuerte && window.marcarFuerte(td, row));  // ROJO: Incumplimiento (Prom.Móvil < f'c)
                                 } else {
                                     td.classList.add('green-bg');  // VERDE: Cumple (Prom.Móvil >= f'c)
                                 }
@@ -2316,7 +2343,7 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
 
     function construirDropdown() {
         var h = '<div class="sg-search"><input type="text" placeholder="Escribir y pulsar Enter..." autocomplete="off"></div>';
-        h += '<div class="sg-opt sg-all"><input type="checkbox" id="sgChkAll" data-all="1"><label for="sgChkAll">Seleccionar todos</label></div>';
+        h += '<div class="sg-opt sg-all"><input type="checkbox" id="sgChkAll" data-all="1"><label for="sgChkAll">Todos</label></div>';
         proyectos.forEach(function (p, i) {
             h += '<div class="sg-opt" data-name="' + esc(p) + '"><input type="checkbox" id="sgChk' + i + '" data-p="' + esc(p) + '">' +
                 '<label for="sgChk' + i + '">' + esc(p) + '</label></div>';
@@ -2344,6 +2371,8 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
         inp.addEventListener('keydown', function (e) {
             if (e.key !== 'Enter') return;
             e.preventDefault();
+            var q = norm(inp.value.trim());
+            if (!q || (q.length >= 3 && 'todos'.indexOf(q) === 0)) { dd.classList.remove('open'); return aplicarProyectos(proyectos.slice()); }
             var nombres = visibles().map(function (o) { return o.getAttribute('data-name'); });
             if (!nombres.length) return;
             dd.classList.remove('open');
@@ -2396,6 +2425,16 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
         if (/Cumplimiento/.test(dd.id)) return cumplimientoSeleccionados;
         return proyectosSeleccionados;
     }
+    // Desplegables de proyecto: llevan la opción "Todos" como primera
+    function esDeProyectos(dd) { return /^filterDropdown(Consolidado|Alertas|Incumplimientos)$/.test(dd.id); }
+    function esTodos(q) { return !q || (q.length >= 3 && 'todos'.indexOf(q) === 0); }
+    function seleccionarTodos(dd) {
+        var nombres = casillas(dd).map(function (x) { return x.value; });
+        if (!nombres.length) return;
+        dd.classList.remove('open');
+        proyectosSeleccionados = nombres;
+        actualizarTodosFiltros();
+    }
     function agregarBuscador(dd) {
         if (dd.querySelector(':scope > .filter-search')) return;
         if (!dd.querySelector('.filter-option')) return;
@@ -2409,6 +2448,7 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
             var q = normalizar(inp.value.trim());
             dd.querySelectorAll('.filter-option').forEach(function (o) {
                 o.style.display = !q || normalizar(o.textContent).indexOf(q) >= 0 ? '' : 'none';
+                if (o.classList.contains('filter-todos')) o.style.display = esTodos(q) ? '' : 'none';
             });
         });
         inp.addEventListener('click', function (e) { e.stopPropagation(); });
@@ -2416,6 +2456,7 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
         inp.addEventListener('keydown', function (e) {
             if (e.key !== 'Enter') return;
             e.preventDefault();
+            if (esDeProyectos(dd) && esTodos(normalizar(inp.value.trim()))) return seleccionarTodos(dd);
             var todas = casillas(dd);
             var vis = todas.filter(function (x) { return x.parentNode.style.display !== 'none'; });
             if (!vis.length) return;
@@ -2425,6 +2466,13 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
         });
         box.appendChild(inp);
         dd.insertBefore(box, dd.firstChild);
+        if (esDeProyectos(dd)) {
+            var t = document.createElement('div');
+            t.className = 'filter-option filter-todos';
+            t.innerHTML = '<label class="filter-option-label">Todos</label>';
+            t.addEventListener('click', function (e) { e.stopPropagation(); seleccionarTodos(dd); });
+            box.after(t);
+        }
     }
     document.querySelectorAll('.filter-dropdown').forEach(function (dd) {
         agregarBuscador(dd);
@@ -2493,9 +2541,109 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
 
     </script>
     <script>
+    window.CURVAS_TEORICAS = [];
+    </script>
+    <script>
+// ===== Curvas teóricas: ventana emergente con las tablas cargadas (Estandar/CurvasTeoricas.csv) =====
+(function () {
+    'use strict';
+    var K_PY = 'Proyecto', K_FC = 'Resistencia final esperada (MPa)', K_ED = 'Edad (días)', K_TE = 'Resistencia teórica (MPa)', K_PR = 'Producto';
+    var datos = Array.isArray(window.CURVAS_TEORICAS) ? window.CURVAS_TEORICAS : [];
+
+    // Grupos por resistencia final (+ producto)
+    var grupos = {}, claves = [];
+    datos.forEach(function (r) {
+        var k = (r[K_PY] || '') + '|' + r[K_FC] + '|' + (r[K_PR] || '');
+        if (!grupos[k]) { grupos[k] = { proyecto: r[K_PY] || '', fc: Number(r[K_FC]), producto: r[K_PR] || '', filas: [] }; claves.push(k); }
+        grupos[k].filas.push(r);
+    });
+    claves.sort(function (a, b) { return grupos[a].proyecto.localeCompare(grupos[b].proyecto) || grupos[a].fc - grupos[b].fc || grupos[a].producto.localeCompare(grupos[b].producto); });
+    var proyectos = Array.from(new Set(claves.map(function (k) { return grupos[k].proyecto; })));
+    var selProy = [];
+    var resistencias = Array.from(new Set(claves.map(function (k) { return grupos[k].fc; })));
+    var seleccion = [];
+
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function num(v, d) { return Number(v).toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+
+    var overlay = document.createElement('div');
+    overlay.className = 'ct-overlay';
+    overlay.innerHTML =
+        '<div class="ct-modal" role="dialog" aria-modal="true" aria-label="Curvas teóricas">' +
+        '<div class="ct-head"><div><h2>Curvas teóricas</h2><span id="ctResumen"></span></div><button class="ct-close" aria-label="Cerrar">&times;</button></div>' +
+        '<div class="ct-filtros"><span>Proyecto</span><div id="ctChipsP"></div></div>' +
+        '<div class="ct-filtros"><span>Resistencia final esperada</span><div id="ctChips"></div></div>' +
+        '<div class="ct-cuerpo" id="ctCuerpo"></div></div>';
+    document.body.appendChild(overlay);
+    var chipsP = overlay.querySelector('#ctChipsP'), chips = overlay.querySelector('#ctChips'), cuerpo = overlay.querySelector('#ctCuerpo'), resumen = overlay.querySelector('#ctResumen');
+
+    function pintar() {
+        chipsP.innerHTML = '<button class="ct-chip' + (selProy.length ? '' : ' on') + '" data-p="">Todos</button>' +
+            proyectos.map(function (p) { return '<button class="ct-chip' + (selProy.indexOf(p) >= 0 ? ' on' : '') + '" data-p="' + esc(p) + '">' + esc(p || '—') + '</button>'; }).join('');
+        chips.innerHTML = '<button class="ct-chip' + (seleccion.length ? '' : ' on') + '" data-fc="">Todas</button>' +
+            resistencias.map(function (fc) {
+                return '<button class="ct-chip' + (seleccion.indexOf(fc) >= 0 ? ' on' : '') + '" data-fc="' + fc + '">' + num(fc, fc % 1 ? 1 : 0) + ' MPa</button>';
+            }).join('');
+        var visibles = claves.filter(function (k) { return (!seleccion.length || seleccion.indexOf(grupos[k].fc) >= 0) && (!selProy.length || selProy.indexOf(grupos[k].proyecto) >= 0); });
+        resumen.textContent = visibles.length + ' de ' + claves.length + ' curva(s) · ' + datos.length + ' puntos';
+        if (!claves.length) {
+            cuerpo.innerHTML = '<p class="ct-vacio">Aún no hay curvas cargadas. Cárgalas con la herramienta local «curvas teóricas» y publica el archivo <b>Estandar/CurvasTeoricas.csv</b>.</p>';
+            return;
+        }
+        cuerpo.innerHTML = visibles.map(function (k) {
+            var g = grupos[k];
+            return '<section class="ct-grupo"><h3>' + esc(g.proyecto || '—') + ' · ' + num(g.fc, g.fc % 1 ? 1 : 0) + ' MPa' + (g.producto ? ' <small>' + esc(g.producto) + '</small>' : '') + '</h3>' +
+                '<table class="ct-tabla"><thead><tr><th>Proyecto</th><th>Resistencia final esperada (MPa)</th><th>Edad (días)</th><th>Resistencia teórica (MPa)</th></tr></thead><tbody>' +
+                g.filas.map(function (r) {
+                    return '<tr><td>' + esc(r[K_PY] || '—') + '</td><td>' + num(r[K_FC], 1) + '</td><td>' + num(r[K_ED], 0) + '</td><td>' + num(r[K_TE], 2) + '</td></tr>';
+                }).join('') + '</tbody></table></section>';
+        }).join('') || '<p class="ct-vacio">Ninguna curva coincide con el filtro.</p>';
+    }
+
+    chipsP.addEventListener('click', function (e) {
+        var b = e.target.closest('.ct-chip');
+        if (!b) return;
+        var v = b.getAttribute('data-p');
+        if (v === '') selProy = [];
+        else { var i = selProy.indexOf(v); if (i >= 0) selProy.splice(i, 1); else selProy.push(v); }
+        pintar();
+    });
+    chips.addEventListener('click', function (e) {
+        var b = e.target.closest('.ct-chip');
+        if (!b) return;
+        var v = b.getAttribute('data-fc');
+        if (v === '') seleccion = [];
+        else { var n = Number(v), i = seleccion.indexOf(n); if (i >= 0) seleccion.splice(i, 1); else seleccion.push(n); }
+        pintar();
+    });
+    function abrir() { pintar(); overlay.classList.add('open'); }
+    function cerrar() { overlay.classList.remove('open'); }
+    overlay.addEventListener('click', function (e) { if (e.target === overlay || e.target.closest('.ct-close')) cerrar(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+
+    // Botón junto a "Descargar Excel" en cada pestaña
+    document.querySelectorAll('.excel-btn').forEach(function (x) {
+        if (x.nextElementSibling && x.nextElementSibling.classList.contains('ct-btn')) return;
+        var b = document.createElement('button');
+        b.className = 'filter-btn ct-btn';
+        b.textContent = 'Curvas teóricas';
+        b.title = 'Ver las curvas teóricas cargadas en el sistema';
+        b.addEventListener('click', abrir);
+        x.after(b);
+    });
+})();
+
+    </script>
+    <script>
 // ===== Tema visual: encabezado con titular animado e indicadores =====
 (function () {
     'use strict';
+
+    // Rojo más intenso en rotura a 28 y 56 días (la celda ya viene marcada como incumplimiento)
+    window.marcarFuerte = function (td, row) {
+        var e = Number(row && row['Edad (días)']);
+        if (e === 28 || e === 56) td.classList.add('red-fuerte');
+    };
     var header = document.querySelector('.app-header');
     var title = header && header.querySelector('.app-header-title');
     if (!title || header.querySelector('.ig-kpis')) return;
@@ -2631,4 +2779,4 @@ table thead th, table th:first-child, table th:last-child { position: sticky; to
     </script>
 </body>
 </html>
-<!-- Generated: 2026-12-09T14:19:04.144929 -->
+<!-- Generated: 2026-12-09T14:27:35.596469 -->
