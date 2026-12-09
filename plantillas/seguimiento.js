@@ -19,12 +19,7 @@
     function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
     // ---- datos: filas por proyecto, color fijo por proyecto ----
-    var porProyecto = {};
-    datosConsolidado.forEach(function (r) {
-        var p = r['Proyecto']; if (!p) return;
-        (porProyecto[p] = porProyecto[p] || []).push(r);
-    });
-    var proyectos = Object.keys(porProyecto).sort();
+    var proyectos = Object.keys(window.PROYECTOS_DATOS || {}).sort();
     var porFilas = 'fc';         // filas del gráfico: f'c o proyecto
 
     function activos() { return proyectos.filter(function (p) { return proyectosSeleccionados.indexOf(p) >= 0; }); }

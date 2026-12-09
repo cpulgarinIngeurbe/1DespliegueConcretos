@@ -237,6 +237,29 @@ jobs:
           for proyecto in proyectos_consolidado:
               opciones_html += f'<option value="{proyecto}"></option>'
 
+          # ---- Datos por proyecto: index.html solo lleva una fila de muestra; el resto va en DatosDashboard/<proyecto>.json ----
+          import json as _json, shutil as _shutil
+          _filas_c = _json.loads(datos_tabs['consolidado'])
+          _filas_a = _json.loads(datos_tabs['alertas'])
+          _por_proy = {}
+          for _clave, _filas in (('c', _filas_c), ('a', _filas_a)):
+              for _r in _filas:
+                  _p = _r.get('Proyecto')
+                  if _p:
+                      _por_proy.setdefault(_p, {'c': [], 'a': []})[_clave].append(_r)
+          _shutil.rmtree('DatosDashboard', ignore_errors=True)
+          os.makedirs('DatosDashboard')
+          proyectos_datos = {}
+          for _p, _d in sorted(_por_proy.items()):
+              _arch = re.sub(r'[^A-Za-z0-9]+', '_', _p).strip('_') + '.json'
+              with open(os.path.join('DatosDashboard', _arch), 'w', encoding='utf-8') as _f:
+                  _json.dump(_d, _f, ensure_ascii=False, separators=(',', ':'))
+              proyectos_datos[_p] = _arch
+          proyectos_datos_json = _json.dumps(proyectos_datos, ensure_ascii=False).replace('</', '<\/')
+          muestra_consolidado = _json.dumps(_filas_c[:1], ensure_ascii=False).replace('</', '<\/')
+          muestra_alertas = _json.dumps(_filas_a[:1], ensure_ascii=False).replace('</', '<\/')
+          print(f'[+] Datos por proyecto: {len(proyectos_datos)} archivos en DatosDashboard/')
+
           # Plantillas de la pestaña Seguimiento (archivos propios para no escapar llaves en el f-string)
           def leer_plantilla(nombre):
               with open(os.path.join('plantillas', nombre), 'r', encoding='utf-8') as f:
@@ -251,6 +274,7 @@ jobs:
           tema_js = leer_plantilla('tema.js')
           barras_js = leer_plantilla('barras.js')
           curvas_js = leer_plantilla('curvas.js')
+          carga_js = leer_plantilla('carga_datos.js')
 
           # Curvas teóricas cargadas con la herramienta local (Estandar/CurvasTeoricas.csv)
           curvas_json = '[]'
@@ -573,8 +597,9 @@ jobs:
 
               <script>
                   // Datos de las tres pestañas
-                  const datosConsolidado = {datos_tabs['consolidado']};
-                  const datosAlertas = {datos_tabs['alertas']};
+                  window.PROYECTOS_DATOS = {proyectos_datos_json};
+                  const datosConsolidado = {muestra_consolidado};
+                  const datosAlertas = {muestra_alertas};
                   const datosIncumplimientos = {datos_tabs['incumplimientos']};
 
                   // Referencias a elementos del DOM
@@ -2349,12 +2374,12 @@ jobs:
                       generarTablaIncumplimientos([], datosIncumplimientos);
 
                       // Llenar dropdowns con proyectos y conectar al sistema global
-                      llenarDropdown(filterDropdownConsolidado, obtenerProyectosUnicos(datosConsolidado), () => {{
+                      llenarDropdown(filterDropdownConsolidado, Object.keys(window.PROYECTOS_DATOS).sort(), () => {{
                           proyectosSeleccionados = Array.from(filterDropdownConsolidado.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
                           actualizarTodosFiltros();
                       }});
 
-                      llenarDropdown(filterDropdownAlertas, obtenerProyectosUnicos(datosAlertas), () => {{
+                      llenarDropdown(filterDropdownAlertas, Object.keys(window.PROYECTOS_DATOS).sort(), () => {{
                           proyectosSeleccionados = Array.from(filterDropdownAlertas.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
                           actualizarTodosFiltros();
                       }});
@@ -2394,6 +2419,9 @@ jobs:
           {tema_js}
               </script>
               <script>
+          {carga_js}
+              </script>
+              <script>
           {barras_js}
               </script>
           </body>
@@ -2418,6 +2446,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: |
+          git add -A DatosDashboard
           git add index.html build_id.txt
 
           if git diff --quiet --cached; then
