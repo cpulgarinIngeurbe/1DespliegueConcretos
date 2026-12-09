@@ -16,7 +16,7 @@
     var selProy = [];
     var resistencias = Array.from(new Set(claves.map(function (k) { return grupos[k].fc; })));
     var seleccion = [];
-    var vista = 'grafica';
+    var vista = 'tabla';
 
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function num(v, d) { return Number(v).toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d }); }
