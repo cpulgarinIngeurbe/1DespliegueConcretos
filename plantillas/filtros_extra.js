@@ -15,6 +15,7 @@
         if (/Muestra/.test(dd.id)) return muestrasSeleccionadas;
         if (/Mes/.test(dd.id)) return mesesSeleccionados;
         if (/Fc/.test(dd.id)) return fcSeleccionados;
+        if (/Edad/.test(dd.id)) return edadesSeleccionadas;
         if (/Cumplimiento/.test(dd.id)) return cumplimientoSeleccionados;
         return proyectosSeleccionados;
     }

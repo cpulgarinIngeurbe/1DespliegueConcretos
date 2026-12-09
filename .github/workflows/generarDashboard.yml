@@ -418,6 +418,10 @@ jobs:
                               <div class="filter-dropdown" id="filterDropdownFcIncumplimientos"></div>
                           </div>
                           <div style="display: inline-block; position: relative;">
+                              <button class="filter-btn" id="filterBtnEdadIncumplimientos" style="display: none;">Filtrar por Edad</button>
+                              <div class="filter-dropdown" id="filterDropdownEdadIncumplimientos"></div>
+                          </div>
+                          <div style="display: inline-block; position: relative;">
                               <button class="filter-btn" id="filterBtnCumplimientoIncumplimientos">Cumplimiento Normativo</button>
                               <div class="filter-dropdown" id="filterDropdownCumplimientoIncumplimientos"></div>
                           </div>
@@ -429,6 +433,7 @@ jobs:
                               <div class="filter-tags" id="filterTagsMuestraIncumplimientos" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
                               <div class="filter-tags" id="filterTagsMesIncumplimientos" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
                               <div class="filter-tags" id="filterTagsFcIncumplimientos" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+                              <div class="filter-tags" id="filterTagsEdadIncumplimientos" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
                               <div class="filter-tags" id="filterTagsCumplimientoIncumplimientos" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
                           </div>
                       </div>
@@ -491,6 +496,10 @@ jobs:
                               <button class="filter-btn" id="filterBtnFcAlertas" style="display: none;">Filtrar por f'c (MPA)</button>
                               <div class="filter-dropdown" id="filterDropdownFcAlertas"></div>
                           </div>
+                          <div style="display: inline-block; position: relative;">
+                              <button class="filter-btn" id="filterBtnEdadAlertas" style="display: none;">Filtrar por Edad</button>
+                              <div class="filter-dropdown" id="filterDropdownEdadAlertas"></div>
+                          </div>
                           <button class="filter-btn" id="sortBtnAlertas" style="display: none; color: #5A8C3A; border: 0.5px solid rgba(122, 179, 66, 0.5);">Fecha más cercana ▼</button>
                           <button class="filter-btn reset-btn" id="resetBtnAlertas" style="align-self: center; margin-right: auto;">Restablecer Filtros</button>
                           <div style="display: flex; gap: 6px; flex-wrap: wrap; width: 100%;">
@@ -499,6 +508,7 @@ jobs:
                               <div class="filter-tags" id="filterTagsMuestraAlertas" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
                               <div class="filter-tags" id="filterTagsMesAlertas" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
                               <div class="filter-tags" id="filterTagsFcAlertas" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+                              <div class="filter-tags" id="filterTagsEdadAlertas" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
                           </div>
                       </div>
                       <div id="tableSectionAlertas" class="table-section">
@@ -532,6 +542,10 @@ jobs:
                               <button class="filter-btn" id="filterBtnFcConsolidado" style="display: none;">Filtrar por f'c (MPA)</button>
                               <div class="filter-dropdown" id="filterDropdownFcConsolidado"></div>
                           </div>
+                          <div style="display: inline-block; position: relative;">
+                              <button class="filter-btn" id="filterBtnEdadConsolidado" style="display: none;">Filtrar por Edad</button>
+                              <div class="filter-dropdown" id="filterDropdownEdadConsolidado"></div>
+                          </div>
                           <button class="filter-btn" id="sortBtnConsolidado" style="display: none; color: #5A8C3A; border: 0.5px solid rgba(122, 179, 66, 0.5);">Fecha más cercana ▼</button>
                           <button class="filter-btn reset-btn" id="resetBtnConsolidado" style="align-self: center; margin-right: auto;">Restablecer Filtros</button>
                           <div style="display: flex; gap: 6px; flex-wrap: wrap; width: 100%;">
@@ -540,6 +554,7 @@ jobs:
                               <div class="filter-tags" id="filterTagsMuestraConsolidado" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
                               <div class="filter-tags" id="filterTagsMesConsolidado" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
                               <div class="filter-tags" id="filterTagsFcConsolidado" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+                              <div class="filter-tags" id="filterTagsEdadConsolidado" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
                           </div>
                       </div>
                       <div id="tableSectionConsolidado" class="table-section">
@@ -610,14 +625,23 @@ jobs:
                   const filterTagsMesAlertas = document.getElementById('filterTagsMesAlertas');
                   const filterTagsMesIncumplimientos = document.getElementById('filterTagsMesIncumplimientos');
                   const filterBtnFcConsolidado = document.getElementById('filterBtnFcConsolidado');
+                  const filterBtnEdadConsolidado = document.getElementById('filterBtnEdadConsolidado');
                   const filterBtnFcAlertas = document.getElementById('filterBtnFcAlertas');
+                  const filterBtnEdadAlertas = document.getElementById('filterBtnEdadAlertas');
                   const filterBtnFcIncumplimientos = document.getElementById('filterBtnFcIncumplimientos');
+                  const filterBtnEdadIncumplimientos = document.getElementById('filterBtnEdadIncumplimientos');
                   const filterDropdownFcConsolidado = document.getElementById('filterDropdownFcConsolidado');
+                  const filterDropdownEdadConsolidado = document.getElementById('filterDropdownEdadConsolidado');
                   const filterDropdownFcAlertas = document.getElementById('filterDropdownFcAlertas');
+                  const filterDropdownEdadAlertas = document.getElementById('filterDropdownEdadAlertas');
                   const filterDropdownFcIncumplimientos = document.getElementById('filterDropdownFcIncumplimientos');
+                  const filterDropdownEdadIncumplimientos = document.getElementById('filterDropdownEdadIncumplimientos');
                   const filterTagsFcConsolidado = document.getElementById('filterTagsFcConsolidado');
+                  const filterTagsEdadConsolidado = document.getElementById('filterTagsEdadConsolidado');
                   const filterTagsFcAlertas = document.getElementById('filterTagsFcAlertas');
+                  const filterTagsEdadAlertas = document.getElementById('filterTagsEdadAlertas');
                   const filterTagsFcIncumplimientos = document.getElementById('filterTagsFcIncumplimientos');
+                  const filterTagsEdadIncumplimientos = document.getElementById('filterTagsEdadIncumplimientos');
                   const filterBtnCumplimientoIncumplimientos = document.getElementById('filterBtnCumplimientoIncumplimientos');
                   const filterDropdownCumplimientoIncumplimientos = document.getElementById('filterDropdownCumplimientoIncumplimientos');
                   const filterTagsCumplimientoIncumplimientos = document.getElementById('filterTagsCumplimientoIncumplimientos');
@@ -654,6 +678,7 @@ jobs:
                   let mesesSeleccionados = [];
                   // Variable global para almacenar f'c (MPA) seleccionados
                   let fcSeleccionados = [];
+                  let edadesSeleccionadas = [];
                   // Variable global para almacenar Cumplimiento Normativo seleccionados (solo pestaña Incumplimientos)
                   // Por defecto solo se muestran los registros "Rechazado"
                   let cumplimientoSeleccionados = ['Rechazado'];
@@ -807,6 +832,12 @@ jobs:
                       return datosFiltradores;
                   }}
 
+                  // Función para filtrar datos por edad (días)
+                  function filtrarPorEdad(datos, edades) {{
+                      if (edades.length === 0) return datos;
+                      return datos.filter(row => edades.includes(Number(row['Edad (días)'])));
+                  }}
+
                   // Función para filtrar datos por f'c (MPA)
                   function filtrarPorFc(datos, fcSeleccionados) {{
                       if (fcSeleccionados.length === 0) return datos;
@@ -843,6 +874,7 @@ jobs:
                       }}
                       datosFiltradores = filtrarPorMes(datosFiltradores, mesesSeleccionados);
                       datosFiltradores = filtrarPorFc(datosFiltradores, fcSeleccionados);
+                      datosFiltradores = filtrarPorEdad(datosFiltradores, edadesSeleccionadas);
                       return datosFiltradores;
                   }}
 
@@ -941,8 +973,11 @@ jobs:
                       // (se controlará dinámicamente en actualizarOpcionesFc() basado en si hay datos con f'c disponibles)
                       if (proyectosSeleccionados.length === 0) {{
                           filterBtnFcConsolidado.style.display = 'none';
+                          filterBtnEdadConsolidado.style.display = 'none';
                           filterBtnFcAlertas.style.display = 'none';
+                          filterBtnEdadAlertas.style.display = 'none';
                           filterBtnFcIncumplimientos.style.display = 'none';
+                          filterBtnEdadIncumplimientos.style.display = 'none';
                       }}
 
                       // Mostrar/ocultar botones de Reset según si hay proyectos seleccionados
@@ -971,6 +1006,7 @@ jobs:
                           muestrasSeleccionadas = [];
                           mesesSeleccionados = [];
                           fcSeleccionados = [];
+                          edadesSeleccionadas = [];
                           filterDropdownUnidadConsolidado.innerHTML = '';
                           filterDropdownUnidadAlertas.innerHTML = '';
                           filterDropdownUnidadIncumplimientos.innerHTML = '';
@@ -981,8 +1017,11 @@ jobs:
                           filterDropdownMesAlertas.innerHTML = '';
                           filterDropdownMesIncumplimientos.innerHTML = '';
                           filterDropdownFcConsolidado.innerHTML = '';
+                          filterDropdownEdadConsolidado.innerHTML = '';
                           filterDropdownFcAlertas.innerHTML = '';
+                          filterDropdownEdadAlertas.innerHTML = '';
                           filterDropdownFcIncumplimientos.innerHTML = '';
+                          filterDropdownEdadIncumplimientos.innerHTML = '';
                       }}
 
                       // Actualizar tags en todas las pestañas (proyectos)
@@ -1016,6 +1055,10 @@ jobs:
                       actualizarTags(filterTagsFcConsolidado, fcSeleccionadosFormato, removerFcPorFormato);
                       actualizarTags(filterTagsFcAlertas, fcSeleccionadosFormato, removerFcPorFormato);
                       actualizarTags(filterTagsFcIncumplimientos, fcSeleccionadosFormato, removerFcPorFormato);
+                      const edadesFormato = edadesSeleccionadas.map(e => e + ' d');
+                      actualizarTags(filterTagsEdadConsolidado, edadesFormato, removerEdadPorFormato);
+                      actualizarTags(filterTagsEdadAlertas, edadesFormato, removerEdadPorFormato);
+                      actualizarTags(filterTagsEdadIncumplimientos, edadesFormato, removerEdadPorFormato);
 
                       // Actualizar checkboxes y tags de Cumplimiento Normativo (solo Incumplimientos)
                       const checkboxesCumplimiento = filterDropdownCumplimientoIncumplimientos.querySelectorAll('input[type="checkbox"]');
@@ -1139,6 +1182,9 @@ jobs:
                       actualizarOpcionesFc('Consolidado');
                       actualizarOpcionesFc('Alertas');
                       actualizarOpcionesFc('Incumplimientos');
+                      actualizarOpcionesEdad('Consolidado');
+                      actualizarOpcionesEdad('Alertas');
+                      actualizarOpcionesEdad('Incumplimientos');
 
                       // Segundo: Actualizar UI (sincronizar checkboxes reconstruidos)
                       actualizarUIInmediata();
@@ -1240,6 +1286,69 @@ jobs:
                       const fcNumero = parseFloat(fcFormato.replace(' MPa', ''));
                       removerFc(fcNumero);
                   }}
+
+                  // ---- Filtro de edad (días) ----
+                  function actualizarOpcionesEdad(tabName) {{
+                      if (proyectosSeleccionados.length === 0) return;
+                      try {{
+                          const datos = tabName === 'Consolidado' ? datosConsolidado : (tabName === 'Alertas' ? datosAlertas : datosIncumplimientos);
+                          if (!datos || !Array.isArray(datos)) return;
+                          const set = new Set();
+                          filtrarPorProyectos(datos, proyectosSeleccionados).forEach(row => {{
+                              const e = Number(row['Edad (días)']);
+                              if (!isNaN(e) && row['Edad (días)'] !== '' && row['Edad (días)'] !== null) set.add(e);
+                          }});
+                          const unicos = Array.from(set).sort((a, b) => a - b);
+                          const dd = document.getElementById('filterDropdownEdad' + tabName);
+                          const btn = document.getElementById('filterBtnEdad' + tabName);
+                          if (!dd || !btn) return;
+                          if (unicos.length === 0) {{ btn.style.display = 'none'; return; }}
+                          btn.style.display = 'inline-block';
+                          dd.innerHTML = '';
+                          unicos.forEach((e, i) => {{
+                              const option = document.createElement('div');
+                              option.className = 'filter-option';
+                              const cb = document.createElement('input');
+                              cb.type = 'checkbox';
+                              cb.value = e;
+                              cb.id = 'checkbox-' + dd.id + '-' + i;
+                              cb.checked = edadesSeleccionadas.includes(e);
+                              const label = document.createElement('label');
+                              label.className = 'filter-option-label';
+                              label.htmlFor = cb.id;
+                              label.textContent = e + (e === 1 ? ' día' : ' días');
+                              cb.addEventListener('change', () => {{
+                                  dd.classList.remove('open');
+                                  edadesSeleccionadas = Array.from(dd.querySelectorAll('input[type="checkbox"]:checked')).map(c => parseFloat(c.value));
+                                  actualizarUIInmediata();
+                                  requestAnimationFrame(actualizarTablas);
+                              }});
+                              option.appendChild(cb);
+                              option.appendChild(label);
+                              dd.appendChild(option);
+                          }});
+                      }} catch (error) {{
+                          console.error('Error en actualizarOpcionesEdad:', error);
+                      }}
+                  }}
+
+                  function removerEdad(e) {{
+                      edadesSeleccionadas = edadesSeleccionadas.filter(x => x !== e);
+                      actualizarUIInmediata();
+                      requestAnimationFrame(actualizarTablas);
+                  }}
+
+                  function removerEdadPorFormato(f) {{
+                      removerEdad(parseFloat(f));
+                  }}
+
+                  ['Consolidado', 'Alertas', 'Incumplimientos'].forEach(t => {{
+                      document.getElementById('filterBtnEdad' + t).addEventListener('click', () => {{
+                          const mio = document.getElementById('filterDropdownEdad' + t);
+                          document.querySelectorAll('.filter-dropdown').forEach(d => {{ if (d !== mio) d.classList.remove('open'); }});
+                          mio.classList.toggle('open');
+                      }});
+                  }});
 
                   // Función para remover un valor de Cumplimiento Normativo seleccionado
                   function removerCumplimiento(valor) {{
@@ -2075,7 +2184,9 @@ jobs:
                   filterBtnFcConsolidado.addEventListener('click', () => {{
                       filterDropdownFcConsolidado.classList.toggle('open');
                       filterDropdownFcAlertas.classList.remove('open');
+                      filterDropdownEdadAlertas.classList.remove('open');
                       filterDropdownFcIncumplimientos.classList.remove('open');
+                      filterDropdownEdadIncumplimientos.classList.remove('open');
                       filterDropdownConsolidado.classList.remove('open');
                       filterDropdownAlertas.classList.remove('open');
                       filterDropdownIncumplimientos.classList.remove('open');
@@ -2093,7 +2204,9 @@ jobs:
                   filterBtnFcAlertas.addEventListener('click', () => {{
                       filterDropdownFcAlertas.classList.toggle('open');
                       filterDropdownFcConsolidado.classList.remove('open');
+                      filterDropdownEdadConsolidado.classList.remove('open');
                       filterDropdownFcIncumplimientos.classList.remove('open');
+                      filterDropdownEdadIncumplimientos.classList.remove('open');
                       filterDropdownConsolidado.classList.remove('open');
                       filterDropdownAlertas.classList.remove('open');
                       filterDropdownIncumplimientos.classList.remove('open');
@@ -2111,7 +2224,9 @@ jobs:
                   filterBtnFcIncumplimientos.addEventListener('click', () => {{
                       filterDropdownFcIncumplimientos.classList.toggle('open');
                       filterDropdownFcConsolidado.classList.remove('open');
+                      filterDropdownEdadConsolidado.classList.remove('open');
                       filterDropdownFcAlertas.classList.remove('open');
+                      filterDropdownEdadAlertas.classList.remove('open');
                       filterDropdownConsolidado.classList.remove('open');
                       filterDropdownAlertas.classList.remove('open');
                       filterDropdownIncumplimientos.classList.remove('open');
@@ -2152,6 +2267,7 @@ jobs:
                       muestrasSeleccionadas = [];
                       mesesSeleccionados = [];
                       fcSeleccionados = [];
+                      edadesSeleccionadas = [];
                       cumplimientoSeleccionados = ['Rechazado'];
                       paginaConsolidado = 1;
                       paginaAlertas = 1;
@@ -2163,6 +2279,9 @@ jobs:
                       actualizarOpcionesFc('Consolidado');
                       actualizarOpcionesFc('Alertas');
                       actualizarOpcionesFc('Incumplimientos');
+                      actualizarOpcionesEdad('Consolidado');
+                      actualizarOpcionesEdad('Alertas');
+                      actualizarOpcionesEdad('Incumplimientos');
                       requestAnimationFrame(actualizarTablas);
                   }}
 
@@ -2191,8 +2310,11 @@ jobs:
                           filterDropdownMesAlertas.classList.remove('open');
                           filterDropdownMesIncumplimientos.classList.remove('open');
                           filterDropdownFcConsolidado.classList.remove('open');
+                          filterDropdownEdadConsolidado.classList.remove('open');
                           filterDropdownFcAlertas.classList.remove('open');
+                          filterDropdownEdadAlertas.classList.remove('open');
                           filterDropdownFcIncumplimientos.classList.remove('open');
+                          filterDropdownEdadIncumplimientos.classList.remove('open');
                           filterDropdownCumplimientoIncumplimientos.classList.remove('open');
                       }}
                   }});
@@ -2200,8 +2322,11 @@ jobs:
                   filterBtnCumplimientoIncumplimientos.addEventListener('click', () => {{
                       filterDropdownCumplimientoIncumplimientos.classList.toggle('open');
                       filterDropdownFcConsolidado.classList.remove('open');
+                      filterDropdownEdadConsolidado.classList.remove('open');
                       filterDropdownFcAlertas.classList.remove('open');
+                      filterDropdownEdadAlertas.classList.remove('open');
                       filterDropdownFcIncumplimientos.classList.remove('open');
+                      filterDropdownEdadIncumplimientos.classList.remove('open');
                       filterDropdownConsolidado.classList.remove('open');
                       filterDropdownAlertas.classList.remove('open');
                       filterDropdownIncumplimientos.classList.remove('open');

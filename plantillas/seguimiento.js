@@ -142,6 +142,7 @@
         agregar(muestrasSeleccionadas, function (v) { removerMuestra(v); });
         agregar(mesesSeleccionados, function (v) { removerMes(v); }, function (m) { var x = m.split('-'); return MESES[parseInt(x[1], 10) - 1] + '-' + x[0]; });
         agregar(fcSeleccionados, function (v, t) { removerFcPorFormato(t); }, function (f) { return f + ' MPa'; });
+        agregar(edadesSeleccionadas, function (v) { removerEdad(v); }, function (e) { return e + ' d'; });
         tagsEl.innerHTML = lista.map(function (x, i) {
             return '<span class="sg-tag" data-i="' + i + '">' + esc(x.texto) + ' <b>&times;</b></span>';
         }).join('');
