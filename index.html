@@ -9,7 +9,7 @@
     <script>
         // Anti-cache: en cada carga limpia caches/service workers y verifica que esta sea la ULTIMA version publicada.
         (function () {
-            var BUILD_ID = "20261209183613";
+            var BUILD_ID = "20261209190533";
             window.BUILD_ID = BUILD_ID; // lo usa el encabezado para mostrar la hora de sincronización
             try {
                 if ('serviceWorker' in navigator) {
@@ -2645,11 +2645,11 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
         return o + '</svg>';
     }
 
-    function tablaHtml(g, edadMarca, resultado) {
+    function tablaHtml(g, edadMarca, resultado, nominal) {
         var conRes = resultado != null && isFinite(resultado);
-        return '<table class="ct-tabla"><thead><tr><th>Proyecto</th><th>Código</th><th>Producto</th><th>Resistencia final esperada (MPa)</th><th>Edad (días)</th><th>Resistencia teórica (MPa)</th>' + (conRes ? '<th>Resultado (MPa)</th>' : '') + '</tr></thead><tbody>' +
+        return '<table class="ct-tabla"><thead><tr><th>Proyecto</th><th>Código</th><th>Producto</th><th>Resistencia final esperada (MPa)</th><th>Edad (días)</th><th>Resistencia teórica (MPa)</th>' + (conRes ? "<th>f'c (MPa)</th><th>Resultado (MPa)</th>" : '') + '</tr></thead><tbody>' +
             g.filas.map(function (r) {
-                return '<tr' + (edadMarca != null && Math.round(Number(r[K_ED])) === edadMarca ? ' class="ct-hl"' : '') + '><td>' + esc(r[K_PY] || '—') + '</td><td>' + esc(r[K_CO] || '—') + '</td><td>' + esc(r[K_PR] || '—') + '</td><td>' + num(r[K_FC], 1) + '</td><td>' + num(r[K_ED], 0) + '</td><td>' + num(r[K_TE], 2) + '</td>' + (conRes ? '<td>' + (edadMarca != null && Math.round(Number(r[K_ED])) === edadMarca ? num(resultado, 2) : '') + '</td>' : '') + '</tr>';
+                return '<tr' + (edadMarca != null && Math.round(Number(r[K_ED])) === edadMarca ? ' class="ct-hl"' : '') + '><td>' + esc(r[K_PY] || '—') + '</td><td>' + esc(r[K_CO] || '—') + '</td><td>' + esc(r[K_PR] || '—') + '</td><td>' + num(r[K_FC], 1) + '</td><td>' + num(r[K_ED], 0) + '</td><td>' + num(r[K_TE], 2) + '</td>' + (conRes ? (edadMarca != null && Math.round(Number(r[K_ED])) === edadMarca ? '<td>' + num(nominal, 1) + '</td><td>' + num(resultado, 2) + '</td>' : '<td></td><td></td>') : '') + '</tr>';
             }).join('') + '</tbody></table>';
     }
 
@@ -2683,7 +2683,7 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
         var m = curvaDeRegistro(proy, nom, edad);
         if (!m) return;
         ovReg.querySelector('#ctRegResumen').textContent = proy + " · f'c " + num(nom, 1) + ' MPa · ' + num(edad, 0) + ' días' + (isFinite(resultado) ? ' · resultado ' + num(resultado, 2) + ' MPa' : '') + (m.n > 1 ? ' · ' + m.n + ' curvas para este f\u2019c: se usa la de menor valor' : '');
-        ovReg.querySelector('#ctRegCuerpo').innerHTML = '<section class="ct-grupo"><h3>' + titulo(m.g) + '</h3>' + grafica(m.g, { edad: edad, val: m.val }, isFinite(resultado) ? { edad: edad, val: resultado } : null) + '<div class="ct-scroll">' + tablaHtml(m.g, edad, resultado) + '</div></section>';
+        ovReg.querySelector('#ctRegCuerpo').innerHTML = '<section class="ct-grupo"><h3>' + titulo(m.g) + '</h3>' + grafica(m.g, { edad: edad, val: m.val }, isFinite(resultado) ? { edad: edad, val: resultado } : null) + '<div class="ct-scroll">' + tablaHtml(m.g, edad, resultado, nom) + '</div></section>';
         ovReg.classList.add('open');
         var hl = ovReg.querySelector('.ct-hl');
         var box = ovReg.querySelector('.ct-scroll');
@@ -2931,4 +2931,4 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
     </script>
 </body>
 </html>
-<!-- Generated: 2026-12-09T18:36:22.965386 -->
+<!-- Generated: 2026-12-09T19:05:48.084413 -->
