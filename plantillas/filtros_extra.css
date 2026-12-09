@@ -46,3 +46,14 @@
 .ct-tabla tbody tr.ct-hl td { background: #A3C610 !important; color: #2c2f0f; font-weight: 700; }
 #dataTableConsolidado tbody tr, #dataTableAlertas tbody tr { cursor: pointer; }
 .ct-scroll { max-height: 190px; overflow: auto; position: relative; border: 1px solid #e5e2dd; border-radius: 8px; }
+/* Ventana compacta: todo visible de un vistazo */
+.ct-modal { width: min(580px, 100%); max-height: 94vh; }
+.ct-head { padding: 8px 14px; }
+.ct-head h2 { font-size: 11px; }
+.ct-cuerpo { padding: 2px 14px 10px; }
+.ct-grupo h3 { margin: 6px 0 2px; font-size: 10px; }
+.ct-svg { max-height: 36vh; margin: 0 auto 4px; }
+.ct-scroll { max-height: 17vh; }
+.ct-tabla { font-size: 8.5px; }
+.ct-tabla th { padding: 4px; font-size: 7.5px; }
+.ct-tabla td { padding: 2px 6px; }
