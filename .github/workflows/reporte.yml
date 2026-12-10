@@ -418,6 +418,11 @@ jobs:
                           destinos[m.group(2)].append(c)
           print('[*] Proyectos con correo de Supervisión:', [c for c in PROYECTOS if destinos[c]])
 
+          # El envío real solo sale en la mañana (6:00 a 11:59, hora Colombia); la prueba sale a cualquier hora
+          if not prueba and not 6 <= ahora.hour < 12:
+              print(f'[*] {ahora:%H:%M} (Colombia): fuera de la franja de la mañana, no se envía')
+              raise SystemExit(0)
+
           enviados = set()
           if os.path.exists(CONTROL):
               enviados = {l.strip() for l in open(CONTROL, encoding='utf-8') if l.strip()}
