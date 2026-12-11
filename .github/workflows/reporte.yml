@@ -41,7 +41,46 @@ jobs:
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
-          TODOS_SECRETS: ${{ toJSON(secrets) }}
+          EMAIL_FLORA: ${{ secrets.EMAIL_FLORA }}
+          EMAIL1_FLORA: ${{ secrets.EMAIL1_FLORA }}
+          EMAIL2_FLORA: ${{ secrets.EMAIL2_FLORA }}
+          EMAIL3_FLORA: ${{ secrets.EMAIL3_FLORA }}
+          EMAIL_TERRA: ${{ secrets.EMAIL_TERRA }}
+          EMAIL1_TERRA: ${{ secrets.EMAIL1_TERRA }}
+          EMAIL2_TERRA: ${{ secrets.EMAIL2_TERRA }}
+          EMAIL3_TERRA: ${{ secrets.EMAIL3_TERRA }}
+          EMAIL_NATIVA: ${{ secrets.EMAIL_NATIVA }}
+          EMAIL1_NATIVA: ${{ secrets.EMAIL1_NATIVA }}
+          EMAIL2_NATIVA: ${{ secrets.EMAIL2_NATIVA }}
+          EMAIL3_NATIVA: ${{ secrets.EMAIL3_NATIVA }}
+          EMAIL_VIALE: ${{ secrets.EMAIL_VIALE }}
+          EMAIL1_VIALE: ${{ secrets.EMAIL1_VIALE }}
+          EMAIL2_VIALE: ${{ secrets.EMAIL2_VIALE }}
+          EMAIL3_VIALE: ${{ secrets.EMAIL3_VIALE }}
+          EMAIL_ALBURA: ${{ secrets.EMAIL_ALBURA }}
+          EMAIL1_ALBURA: ${{ secrets.EMAIL1_ALBURA }}
+          EMAIL2_ALBURA: ${{ secrets.EMAIL2_ALBURA }}
+          EMAIL3_ALBURA: ${{ secrets.EMAIL3_ALBURA }}
+          EMAIL_VENTO: ${{ secrets.EMAIL_VENTO }}
+          EMAIL1_VENTO: ${{ secrets.EMAIL1_VENTO }}
+          EMAIL2_VENTO: ${{ secrets.EMAIL2_VENTO }}
+          EMAIL3_VENTO: ${{ secrets.EMAIL3_VENTO }}
+          EMAIL_ALCAZAR: ${{ secrets.EMAIL_ALCAZAR }}
+          EMAIL1_ALCAZAR: ${{ secrets.EMAIL1_ALCAZAR }}
+          EMAIL2_ALCAZAR: ${{ secrets.EMAIL2_ALCAZAR }}
+          EMAIL3_ALCAZAR: ${{ secrets.EMAIL3_ALCAZAR }}
+          EMAIL_TREZE: ${{ secrets.EMAIL_TREZE }}
+          EMAIL1_TREZE: ${{ secrets.EMAIL1_TREZE }}
+          EMAIL2_TREZE: ${{ secrets.EMAIL2_TREZE }}
+          EMAIL3_TREZE: ${{ secrets.EMAIL3_TREZE }}
+          EMAIL_ZENTO: ${{ secrets.EMAIL_ZENTO }}
+          EMAIL1_ZENTO: ${{ secrets.EMAIL1_ZENTO }}
+          EMAIL2_ZENTO: ${{ secrets.EMAIL2_ZENTO }}
+          EMAIL3_ZENTO: ${{ secrets.EMAIL3_ZENTO }}
+          EMAIL_PIAZZA: ${{ secrets.EMAIL_PIAZZA }}
+          EMAIL1_PIAZZA: ${{ secrets.EMAIL1_PIAZZA }}
+          EMAIL2_PIAZZA: ${{ secrets.EMAIL2_PIAZZA }}
+          EMAIL3_PIAZZA: ${{ secrets.EMAIL3_PIAZZA }}
           CORREO_PRUEBA: ${{ inputs.correo_prueba }}
         run: |
           import requests
@@ -141,18 +180,19 @@ jobs:
           mail_from = os.getenv('MAIL_FROM')
           archivo_incumplimientos = "desplegable/Incumplimientos.xlsx"
 
-          # Destinatarios por proyecto: EMAIL_<P>, EMAIL1_<P>, EMAIL2_<P>, ... (cada secret admite varios correos separados por , o ;)
+          # Destinatarios por proyecto: EMAIL_<P>, EMAIL1_<P>, EMAIL2_<P>, EMAIL3_<P> (cada secret admite varios correos separados por , o ;)
           import json, re
-          patron_email = re.compile(r'^EMAIL(\d*)_(.+)$')
           proyectos_correos = {clave: [] for clave in PROYECTOS}
           encontrados = []
-          for nombre, valor in json.loads(os.getenv('TODOS_SECRETS') or '{}').items():
-              m = patron_email.match(nombre.upper())
-              if m and m.group(2) in proyectos_correos:
-                  encontrados.append((m.group(2), int(m.group(1) or 0), nombre))
+          for clave in PROYECTOS:
+              for n in (0, 1, 2, 3):
+                  nombre = f'EMAIL{n or ""}_{clave}'
+                  valor = os.getenv(nombre)
+                  if valor:
+                      encontrados.append((clave, n, nombre))
                   for c in re.split(r'[;,\s]+', str(valor or '')):
-                      if c and '@' in c and c.lower() not in [x.lower() for x in proyectos_correos[m.group(2)]]:
-                          proyectos_correos[m.group(2)].append(c)
+                      if c and '@' in c and c.lower() not in [x.lower() for x in proyectos_correos[clave]]:
+                          proyectos_correos[clave].append(c)
           for clave in PROYECTOS:
               nombres = ', '.join(n for q, _, n in sorted(encontrados, key=lambda x: x[1]) if q == clave) or 'sin secrets'
               print(f'  [+] Destinatarios {clave}: {len(proyectos_correos[clave])} ({nombres})')
