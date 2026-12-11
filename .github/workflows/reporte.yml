@@ -384,7 +384,36 @@ jobs:
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
-          TODOS_SECRETS: ${{ toJSON(secrets) }}
+          CORREOSUPERVISION_FLORA: ${{ secrets.CORREOSUPERVISION_FLORA }}
+          CORREOSUPERVISION1_FLORA: ${{ secrets.CORREOSUPERVISION1_FLORA }}
+          CORREOSUPERVISION2_FLORA: ${{ secrets.CORREOSUPERVISION2_FLORA }}
+          CORREOSUPERVISION_TERRA: ${{ secrets.CORREOSUPERVISION_TERRA }}
+          CORREOSUPERVISION1_TERRA: ${{ secrets.CORREOSUPERVISION1_TERRA }}
+          CORREOSUPERVISION2_TERRA: ${{ secrets.CORREOSUPERVISION2_TERRA }}
+          CORREOSUPERVISION_NATIVA: ${{ secrets.CORREOSUPERVISION_NATIVA }}
+          CORREOSUPERVISION1_NATIVA: ${{ secrets.CORREOSUPERVISION1_NATIVA }}
+          CORREOSUPERVISION2_NATIVA: ${{ secrets.CORREOSUPERVISION2_NATIVA }}
+          CORREOSUPERVISION_VIALE: ${{ secrets.CORREOSUPERVISION_VIALE }}
+          CORREOSUPERVISION1_VIALE: ${{ secrets.CORREOSUPERVISION1_VIALE }}
+          CORREOSUPERVISION2_VIALE: ${{ secrets.CORREOSUPERVISION2_VIALE }}
+          CORREOSUPERVISION_ALBURA: ${{ secrets.CORREOSUPERVISION_ALBURA }}
+          CORREOSUPERVISION1_ALBURA: ${{ secrets.CORREOSUPERVISION1_ALBURA }}
+          CORREOSUPERVISION2_ALBURA: ${{ secrets.CORREOSUPERVISION2_ALBURA }}
+          CORREOSUPERVISION_VENTO: ${{ secrets.CORREOSUPERVISION_VENTO }}
+          CORREOSUPERVISION1_VENTO: ${{ secrets.CORREOSUPERVISION1_VENTO }}
+          CORREOSUPERVISION2_VENTO: ${{ secrets.CORREOSUPERVISION2_VENTO }}
+          CORREOSUPERVISION_ALCAZAR: ${{ secrets.CORREOSUPERVISION_ALCAZAR }}
+          CORREOSUPERVISION1_ALCAZAR: ${{ secrets.CORREOSUPERVISION1_ALCAZAR }}
+          CORREOSUPERVISION2_ALCAZAR: ${{ secrets.CORREOSUPERVISION2_ALCAZAR }}
+          CORREOSUPERVISION_TREZE: ${{ secrets.CORREOSUPERVISION_TREZE }}
+          CORREOSUPERVISION1_TREZE: ${{ secrets.CORREOSUPERVISION1_TREZE }}
+          CORREOSUPERVISION2_TREZE: ${{ secrets.CORREOSUPERVISION2_TREZE }}
+          CORREOSUPERVISION_ZENTO: ${{ secrets.CORREOSUPERVISION_ZENTO }}
+          CORREOSUPERVISION1_ZENTO: ${{ secrets.CORREOSUPERVISION1_ZENTO }}
+          CORREOSUPERVISION2_ZENTO: ${{ secrets.CORREOSUPERVISION2_ZENTO }}
+          CORREOSUPERVISION_PIAZZA: ${{ secrets.CORREOSUPERVISION_PIAZZA }}
+          CORREOSUPERVISION1_PIAZZA: ${{ secrets.CORREOSUPERVISION1_PIAZZA }}
+          CORREOSUPERVISION2_PIAZZA: ${{ secrets.CORREOSUPERVISION2_PIAZZA }}
           CORREO_PRUEBA: ${{ inputs.correo_prueba }}
         run: |
           import requests, base64, os, re, json, tempfile
@@ -407,15 +436,13 @@ jobs:
                       return c
               return texto.strip()
 
-          # Destinatarios: CORREOSUPERVISION_<P> (y CORREOSUPERVISION1_<P>...; admite varios separados por , o ;)
-          patron = re.compile(r'^CORREOSUPERVISION(\d*)_(.+)$')
+          # Destinatarios: CORREOSUPERVISION_<P>, CORREOSUPERVISION1_<P>, CORREOSUPERVISION2_<P> (cada uno admite varios correos separados por , o ;)
           destinos = {c: [] for c in PROYECTOS}
-          for nombre, valor in json.loads(os.getenv('TODOS_SECRETS') or '{}').items():
-              m = patron.match(nombre.upper())
-              if m and m.group(2) in destinos:
-                  for c in re.split(r'[;,\s]+', str(valor or '')):
-                      if c and '@' in c and c.lower() not in [x.lower() for x in destinos[m.group(2)]]:
-                          destinos[m.group(2)].append(c)
+          for c in PROYECTOS:
+              for n in ('', '1', '2'):
+                  for a in re.split(r'[;,\s]+', os.getenv(f'CORREOSUPERVISION{n}_{c}') or ''):
+                      if a and '@' in a and a.lower() not in [x.lower() for x in destinos[c]]:
+                          destinos[c].append(a)
           print('[*] Proyectos con correo de Supervisión:', [c for c in PROYECTOS if destinos[c]])
 
           # El envío real solo sale en la mañana (6:00 a 11:59, hora Colombia); la prueba sale a cualquier hora
