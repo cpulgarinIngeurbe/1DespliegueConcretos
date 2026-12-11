@@ -2,22 +2,12 @@ name: 🔄 Orquestación Completa
 
 on:
   schedule:
-    # 7:00 am COT = 12:00 UTC
-    - cron: '0 12 * * *'
-    # 9:00 am COT = 14:00 UTC
-    - cron: '0 14 * * *'
-    # 11:00 am COT = 16:00 UTC
-    - cron: '0 16 * * *'
-    # 1:00 pm COT = 18:00 UTC
-    - cron: '0 18 * * *'
-    # 3:00 pm COT = 20:00 UTC
-    - cron: '0 20 * * *'
-    # 5:00 pm COT = 22:00 UTC
-    - cron: '0 22 * * *'
-    # 7:00 pm COT = 00:00 UTC (medianoche)
-    - cron: '0 0 * * *'
-    # 9:00 pm COT = 02:00 UTC (madrugada)
-    - cron: '0 2 * * *'
+    # 6:00 am COT = 11:00 UTC
+    - cron: '0 11 * * *'
+    # 12:00 m COT = 17:00 UTC
+    - cron: '0 17 * * *'
+    # 6:00 pm COT = 23:00 UTC
+    - cron: '0 23 * * *'
   workflow_dispatch:
 
 jobs:
@@ -37,14 +27,9 @@ jobs:
           echo "Timezone: UTC"
           echo ""
           echo "Horarios programados (Bogotá COT):"
-          echo "  - 7:00 am"
-          echo "  - 9:00 am"
-          echo "  - 11:00 am"
-          echo "  - 1:00 pm"
-          echo "  - 3:00 pm"
-          echo "  - 5:00 pm"
-          echo "  - 7:00 pm"
-          echo "  - 9:00 pm"
+          echo "  - 6:00 am"
+          echo "  - 12:00 m"
+          echo "  - 6:00 pm"
 
       - name: 🔧 Configurar Git
         run: |
