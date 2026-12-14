@@ -485,9 +485,9 @@ jobs:
                           destinos[c].append(a)
           print('[*] Proyectos con correo de Supervisión:', [c for c in PROYECTOS if destinos[c]])
 
-          # El envío real solo sale en la mañana (6:00 a 11:59, hora Colombia); la prueba sale a cualquier hora
-          if not prueba and not 6 <= ahora.hour < 12:
-              print(f'[*] {ahora:%H:%M} (Colombia): fuera de la franja de la mañana, no se envía')
+          # Una vez al día, en la primera corrida desde las 6:00 (hora Colombia); la prueba sale a cualquier hora
+          if not prueba and ahora.hour < 6:
+              print(f'[*] {ahora:%H:%M} (Colombia): antes de las 6:00, no se envía')
               raise SystemExit(0)
 
           enviados = set()
