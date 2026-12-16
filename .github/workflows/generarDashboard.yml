@@ -275,6 +275,7 @@ jobs:
           barras_js = leer_plantilla('barras.js')
           curvas_js = leer_plantilla('curvas.js')
           carga_js = leer_plantilla('carga_datos.js')
+          pantalla_js = leer_plantilla('pantalla_completa.js')
 
           # Curvas teóricas cargadas con la herramienta local (Estandar/CurvasTeoricas.csv)
           curvas_json = '[]'
@@ -2420,6 +2421,9 @@ jobs:
               </script>
               <script>
           {carga_js}
+              </script>
+              <script>
+          {pantalla_js}
               </script>
               <script>
           {barras_js}
