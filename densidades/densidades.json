@@ -1,7 +1,7 @@
 {
- "generado": "2026-12-21 18:30",
- "total_informes": 8,
- "total_ensayos": 28,
+ "generado": "2026-12-21 20:14",
+ "total_informes": 17,
+ "total_ensayos": 42,
  "informes": [
   {
    "archivo": "DENSIDADES DGP-5215-26-1 (OV 251740 - OT D-29-.docx",
@@ -73,6 +73,77 @@
     }
    ],
    "proyecto": "TREZE"
+  },
+  {
+   "archivo": "DENSIDADES DGP-5203-26-1 (OV 251505 - OT D-29-.docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B-200",
+     "localizacion": "RAMPA VEHICULAR INGRESO",
+     "profundidad_cm": 20,
+     "humedad_pct": 11.0,
+     "densidad_humeda_kg_m3": 1830,
+     "densidad_seca_kg_m3": 1649,
+     "compactacion_pct": 84.9,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B-200",
+     "localizacion": "RAMPA VEHICULAR INGRESO",
+     "profundidad_cm": 20,
+     "humedad_pct": 8.9,
+     "densidad_humeda_kg_m3": 1856,
+     "densidad_seca_kg_m3": 1705,
+     "compactacion_pct": 87.8,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 3,
+     "tipo_material": "B-200",
+     "localizacion": "RAMPA VEHICULAR INGRESO",
+     "profundidad_cm": 20,
+     "humedad_pct": 10.2,
+     "densidad_humeda_kg_m3": 2057,
+     "densidad_seca_kg_m3": 1867,
+     "compactacion_pct": 96.1,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING VIVIANA MARCELA HOYOS BONILLA",
+   "ejecutado_por": "LUIS DAVID CASTAÑEDA GARCIA",
+   "orden_trabajo": "D-2973 - OV. 251505",
+   "norma": "INV E 164:2013",
+   "cliente": "PARQUE CENTRAL LOS ROBLES S.A.S.",
+   "fecha_ejecucion": "2026-12-16",
+   "numero_informe": "DGP-5203-26-1",
+   "obra": "FLORA PPTO C - 24603",
+   "fecha_elaboracion": "2026-12-18",
+   "paginas": "2 de 2",
+   "digito": "JUAN SEBASTIAN SUAREZ GONZALEZ",
+   "formato": {
+    "codigo": "F-143-1",
+    "version": "00",
+    "actualizacion": "2026-10-01"
+   },
+   "equipo": {
+    "marca": "Troxler",
+    "modelo": "3430",
+    "serie": "91837"
+   },
+   "conteo_estandar": {
+    "humedad": 726,
+    "densidad": 2219
+   },
+   "materiales": [
+    {
+     "tipo": "B-200",
+     "densidad_maxima_laboratorio_kg_m3": 1943
+    }
+   ],
+   "proyecto": "FLORA"
   },
   {
    "archivo": "DENSIDADES DGP-5186-26-1 (OV 251197 - OT D-29-.docx",
@@ -620,6 +691,367 @@
     }
    ],
    "proyecto": "TREZE"
+  },
+  {
+   "archivo": "DGPM-0931-26 OT 90461-90462 COD-24603 DENSIDA-.docx",
+   "ensayos": [
+    {
+     "ensayo": 9,
+     "tipo_material": "BASE GRANULAR",
+     "localizacion": "COSTADO SUR CANCHA BARRIO CRISTOBAL PISTA DE TROTE",
+     "profundidad_cm": 20,
+     "humedad_pct": 7.8,
+     "densidad_humeda_kg_m3": 2222,
+     "densidad_seca_kg_m3": 2061,
+     "compactacion_pct": 87.5,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 10,
+     "tipo_material": "BASE GRANULAR",
+     "localizacion": "COSTADO SUR CANCHA BARRIO CRISTOBAL PISTA DE TROTE",
+     "profundidad_cm": 20,
+     "humedad_pct": 8.1,
+     "densidad_humeda_kg_m3": 2148,
+     "densidad_seca_kg_m3": 1987,
+     "compactacion_pct": 84.3,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 4,
+   "dirigido_a": "EDER ANDRES MORALES",
+   "ejecutado_por": "C.LOPEZ",
+   "orden_trabajo": "90461",
+   "norma": "INV E 164:2013",
+   "cliente": "CONSORCIO SINTÉTICO ZC-012",
+   "fecha_ejecucion": "2026-07-10",
+   "numero_informe": "DGPM-0931-26-2",
+   "obra": "CONSORCIO SINTÉTICO ZC-012 - 27603",
+   "fecha_elaboracion": "2026-07-22",
+   "paginas": "2 DE 2",
+   "observaciones": "PROCTOR SUMINISTRADO EN OBRA.",
+   "digito": "A.LOBO",
+   "formato": {
+    "codigo": "F-143",
+    "version": "08",
+    "actualizacion": "2026-04-17"
+   },
+   "equipo": {
+    "marca": "TROXLER",
+    "modelo": "3430",
+    "serie": "33241"
+   },
+   "conteo_estandar": {
+    "humedad": 695,
+    "densidad": 1867
+   },
+   "materiales": [
+    {
+     "tipo": "BASE GRANULAR",
+     "densidad_maxima_laboratorio_kg_m3": 2356
+    }
+   ],
+   "proyecto": "FLORA"
+  },
+  {
+   "archivo": "DENSIDADES DGP 4852-25 (OV 176052 - OT 86063).docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B-200",
+     "localizacion": "LLENO DE TANQUE COMERCIO 2",
+     "profundidad_cm": 15,
+     "humedad_pct": 12.8,
+     "compactacion_pct": 93.3,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING VIVIANA MARCELA HOYOS BONILLA",
+   "ejecutado_por": "J. VASQUEZ",
+   "orden_trabajo": "86063 - OV. 176052",
+   "norma": "INV E 164:2013",
+   "cliente": "PARQUE CENTRAL LOS ROBLES S.A.S.",
+   "fecha_ejecucion": "2025-10-01",
+   "numero_informe": "DGP-4852-25-1",
+   "obra": "FLORA - PARQUE CENTRAL LOS ROBLES - 24603",
+   "fecha_elaboracion": "2025-10-03",
+   "paginas": "2 DE 2",
+   "observaciones": "EL PESO UNITARIO SECO MÁXIMO DE LABORATORIO FUE SUMINISTRADO POR LA COMPAÑÍA CONTRATANTE.",
+   "digito": "S.SUAREZ",
+   "formato": {
+    "codigo": "F-143",
+    "version": "07",
+    "actualizacion": "2024-03-21"
+   },
+   "equipo": {
+    "marca": "HUMBOLDT",
+    "modelo": "5001-C",
+    "serie": "4223"
+   },
+   "conteo_estandar": {
+    "humedad": 501,
+    "densidad": 3046
+   },
+   "materiales": [
+    {
+     "tipo": "B-200",
+     "densidad_maxima_laboratorio_kg_m3": 2057
+    }
+   ],
+   "proyecto": "FLORA"
+  },
+  {
+   "archivo": "DENSIDADES DGP 4831-25 (OV 175626 - OT 86024).docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B-200",
+     "localizacion": "COMERCIO #2 CONTRAPISO",
+     "profundidad_cm": 20,
+     "humedad_pct": 12.2,
+     "compactacion_pct": 90.9,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B-200",
+     "localizacion": "COMERCIO #2 CONTRAPISO",
+     "profundidad_cm": 20,
+     "humedad_pct": 12.4,
+     "compactacion_pct": 91.7,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING VIVIANA MARCELA HOYOS BONILLA",
+   "ejecutado_por": "C. RAMIREZ",
+   "orden_trabajo": "86024 - OV. 175626",
+   "norma": "INV E 164:2013",
+   "cliente": "PARQUE CENTRAL LOS ROBLES S.A.S.",
+   "fecha_ejecucion": "2025-09-30",
+   "numero_informe": "DGP-4831-25-1",
+   "obra": "FLORA - PARQUE CENTRAL LOS ROBLES - 24603",
+   "fecha_elaboracion": "2025-10-02",
+   "paginas": "2 DE 2",
+   "observaciones": "EL PESO UNITARIO SECO MÁXIMO DE LABORATORIO FUE SUMINISTRADO POR LA COMPAÑÍA CONTRATANTE.",
+   "digito": "S.SUAREZ",
+   "formato": {
+    "codigo": "F-143",
+    "version": "07",
+    "actualizacion": "2024-03-21"
+   },
+   "equipo": {
+    "marca": "TROXLER",
+    "modelo": "3430",
+    "serie": "24712"
+   },
+   "conteo_estandar": {
+    "humedad": 640,
+    "densidad": 1570
+   },
+   "materiales": [
+    {
+     "tipo": "B-200",
+     "densidad_maxima_laboratorio_kg_m3": 2057
+    }
+   ],
+   "proyecto": "FLORA"
+  },
+  {
+   "archivo": "DENSIDADES DGP 4773-25 (OV 175131 - OT 86054).docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B-200",
+     "localizacion": "RELLENO TANQUE AGUA LLUVIAS",
+     "profundidad_cm": 15,
+     "humedad_pct": 7.6,
+     "compactacion_pct": 93.7,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B-200",
+     "localizacion": "RELLENO TANQUE AGUA LLUVIAS",
+     "profundidad_cm": 15,
+     "humedad_pct": 8.7,
+     "compactacion_pct": 92.5,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING VIVIANA MARCELA HOYOS BONILLA",
+   "ejecutado_por": "J. VASQUEZ",
+   "orden_trabajo": "86054 - OV 175131",
+   "norma": "INV E 164:2013",
+   "cliente": "PARQUE CENTRAL LOS ROBLES S.A.S.",
+   "fecha_ejecucion": "2025-09-27",
+   "numero_informe": "DGP-4773-25-1",
+   "obra": "FLORA - PARQUE CENTRAL LOS ROBLES - 24603",
+   "fecha_elaboracion": "2025-09-30",
+   "paginas": "2 DE 2",
+   "observaciones": "EL PESO UNITARIO SECO MÁXIMO DE LABORATORIO FUE SUMINISTRADO POR LA COMPAÑÍA CONTRATANTE.",
+   "digito": "S.SUAREZ",
+   "formato": {
+    "codigo": "F-143",
+    "version": "07",
+    "actualizacion": "2024-03-21"
+   },
+   "equipo": {
+    "marca": "HUMBOLDT",
+    "modelo": "5001-C",
+    "serie": "5641"
+   },
+   "conteo_estandar": {
+    "humedad": 453,
+    "densidad": 2430
+   },
+   "materiales": [
+    {
+     "tipo": "B-200",
+     "densidad_maxima_laboratorio_kg_m3": 2165
+    }
+   ],
+   "proyecto": "FLORA"
+  },
+  {
+   "archivo": "DENSIDADES DGP 4737-25 (OV 174671 -OT 85965).docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B-200",
+     "localizacion": "TANQUE",
+     "profundidad_cm": 15,
+     "humedad_pct": 7.1,
+     "compactacion_pct": 90.2,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B-200",
+     "localizacion": "TANQUE",
+     "profundidad_cm": 15,
+     "humedad_pct": 8.8,
+     "compactacion_pct": 85.8,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING VIVIANA MARCELA HOYOS BONILLA",
+   "ejecutado_por": "C. URRIOLA",
+   "orden_trabajo": "85965 - OV 174671",
+   "norma": "INV E 164:2013",
+   "cliente": "PARQUE CENTRAL LOS ROBLES S.A.S.",
+   "fecha_ejecucion": "2025-09-24",
+   "numero_informe": "DGP-4737-25-1",
+   "obra": "FLORA - PARQUE CENTRAL LOS ROBLES - 24603",
+   "fecha_elaboracion": "2025-09-27",
+   "paginas": "2 DE 2",
+   "observaciones": "EL PESO UNITARIO SECO MÁXIMO DE LABORATORIO FUE SUMINISTRADO POR LA COMPAÑÍA CONTRATANTE.",
+   "digito": "S.SUAREZ",
+   "formato": {
+    "codigo": "F-143",
+    "version": "07",
+    "actualizacion": "2024-03-21"
+   },
+   "equipo": {
+    "marca": "TROXLER",
+    "modelo": "3430",
+    "serie": "24712"
+   },
+   "conteo_estandar": {
+    "humedad": 643,
+    "densidad": 1524
+   },
+   "materiales": [
+    {
+     "tipo": "B-200",
+     "densidad_maxima_laboratorio_kg_m3": 2165
+    }
+   ],
+   "proyecto": "FLORA"
+  },
+  {
+   "archivo": "DENSIDADES DGP 4657-25 (OV 173846 - OT 85594).docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B-200",
+     "localizacion": "TANQUE SUDS",
+     "profundidad_cm": 15,
+     "humedad_pct": 8.0,
+     "compactacion_pct": 86.2,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B-200",
+     "localizacion": "TANQUE SUDS",
+     "profundidad_cm": 15,
+     "humedad_pct": 6.7,
+     "compactacion_pct": 93.6,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING VIVIANA MARCELA HOYOS BONILLA",
+   "ejecutado_por": "C. URRIOLA",
+   "orden_trabajo": "85594 - OV. 173846",
+   "norma": "INV E 164:2013",
+   "cliente": "PARQUE CENTRAL LOS ROBLES S.A.S.",
+   "fecha_ejecucion": "2025-09-19",
+   "numero_informe": "DGP-4657-25-1",
+   "obra": "FLORA - PARQUE CENTRAL LOS ROBLES - 24603",
+   "fecha_elaboracion": "2025-09-23",
+   "paginas": "2 DE 2",
+   "observaciones": "EL PESO UNITARIO SECO MÁXIMO DE LABORATORIO FUE SUMINISTRADO POR LA COMPAÑÍA CONTRATANTE.",
+   "digito": "S.SUAREZ",
+   "formato": {
+    "codigo": "F-143",
+    "version": "07",
+    "actualizacion": "2024-03-21"
+   },
+   "equipo": {
+    "marca": "TROXLER",
+    "modelo": "3430",
+    "serie": "24712"
+   },
+   "conteo_estandar": {
+    "humedad": 636,
+    "densidad": 1536
+   },
+   "materiales": [
+    {
+     "tipo": "B-200",
+     "densidad_maxima_laboratorio_kg_m3": 2165
+    }
+   ],
+   "proyecto": "FLORA"
+  },
+  {
+   "archivo": "DGP 2543-26 (OV 218698 - OT 84271).docx",
+   "ensayos": [],
+   "paginas_pdf": 18,
+   "norma": "INV E 123:2013",
+   "formato": {
+    "codigo": "F-127",
+    "version": "12",
+    "actualizacion": "2026-05-11"
+   },
+   "proyecto": "ALBURA"
+  },
+  {
+   "archivo": "DGP 4202-25 (OV 167891 - OT 81156).docx",
+   "ensayos": [],
+   "paginas_pdf": 10,
+   "norma": "INV E 123:2013",
+   "formato": {
+    "codigo": "F-127",
+    "version": "10",
+    "actualizacion": "2024-04-11"
+   },
+   "proyecto": "FLORA"
   }
  ]
 }
