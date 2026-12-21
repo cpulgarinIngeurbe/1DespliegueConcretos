@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from liviano import aligerar
 from extraer_densidades import extraer
 
-PROYECTOS = ['TREZE']
+PROYECTOS = ['TREZE', 'ALBURA', 'FLORA']
 RAIZ = Path('densidades')
 JSON_SALIDA = RAIZ / 'densidades.json'
 

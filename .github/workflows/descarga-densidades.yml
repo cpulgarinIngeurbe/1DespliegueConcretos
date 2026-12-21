@@ -36,6 +36,10 @@ jobs:
         env:
           CONCRELAB_TREZE_USER: ${{ secrets.CONCRELAB_TREZE_USER }}
           CONCRELAB_TREZE_PASS: ${{ secrets.CONCRELAB_TREZE_PASS }}
+          CONCRELAB_ALBURA_USER: ${{ secrets.CONCRELAB_ALBURA_USER }}
+          CONCRELAB_ALBURA_PASS: ${{ secrets.CONCRELAB_ALBURA_PASS }}
+          CONCRELAB_FLORA_USER: ${{ secrets.CONCRELAB_FLORA_USER }}
+          CONCRELAB_FLORA_PASS: ${{ secrets.CONCRELAB_FLORA_PASS }}
         run: python densidades/descargar_densidades.py
 
       - name: 🔧 Configurar Git
