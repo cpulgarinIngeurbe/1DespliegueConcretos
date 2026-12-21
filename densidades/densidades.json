@@ -1,0 +1,625 @@
+{
+ "generado": "2026-12-21 18:30",
+ "total_informes": 8,
+ "total_ensayos": 28,
+ "informes": [
+  {
+   "archivo": "DENSIDADES DGP-5215-26-1 (OV 251740 - OT D-29-.docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B600",
+     "localizacion": "EJE 6B COSTADO SUR",
+     "profundidad_cm": 15,
+     "humedad_pct": 4.4,
+     "densidad_humeda_kg_m3": 1988,
+     "densidad_seca_kg_m3": 1904,
+     "compactacion_pct": 92.7,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B600",
+     "localizacion": "EJE B-A COSTADO SUR",
+     "profundidad_cm": 15,
+     "humedad_pct": 5.6,
+     "densidad_humeda_kg_m3": 2066,
+     "densidad_seca_kg_m3": 1957,
+     "compactacion_pct": 95.2,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 3,
+     "tipo_material": "B600",
+     "localizacion": "EJE 1-2 COSTADO NORTE",
+     "profundidad_cm": 15,
+     "humedad_pct": 5.6,
+     "densidad_humeda_kg_m3": 1969,
+     "densidad_seca_kg_m3": 1864,
+     "compactacion_pct": 90.7,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING. GERMAN LEON",
+   "ejecutado_por": "JULIAN ANDRES VASQUEZ RAMIREZ",
+   "orden_trabajo": "D-2984 - OV. 251740",
+   "norma": "INV E 164:2013",
+   "cliente": "TREZE CONSTRUCCIONES S.A.S",
+   "fecha_ejecucion": "2026-12-17",
+   "numero_informe": "DGP-5215-26-1",
+   "obra": "TREZE PPTO C - 28990",
+   "fecha_elaboracion": "2026-12-18",
+   "paginas": "2 de 2",
+   "digito": "JUAN SEBASTIAN SUAREZ GONZALEZ",
+   "formato": {
+    "codigo": "F-143-1",
+    "version": "00",
+    "actualizacion": "2026-10-01"
+   },
+   "equipo": {
+    "marca": "Troxler",
+    "modelo": "3430",
+    "serie": "91836"
+   },
+   "conteo_estandar": {
+    "humedad": 743,
+    "densidad": 2442
+   },
+   "materiales": [
+    {
+     "tipo": "B600",
+     "densidad_maxima_laboratorio_kg_m3": 2055
+    }
+   ],
+   "proyecto": "TREZE"
+  },
+  {
+   "archivo": "DENSIDADES DGP-5186-26-1 (OV 251197 - OT D-29-.docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B-600",
+     "localizacion": "EJE C-B COSTADO SUR",
+     "profundidad_cm": 15,
+     "humedad_pct": 9.0,
+     "densidad_humeda_kg_m3": 2193,
+     "densidad_seca_kg_m3": 2012,
+     "compactacion_pct": 97.9,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B-600",
+     "localizacion": "EJE B-A COSTADO SUR",
+     "profundidad_cm": 15,
+     "humedad_pct": 5.9,
+     "densidad_humeda_kg_m3": 1987,
+     "densidad_seca_kg_m3": 1876,
+     "compactacion_pct": 91.3,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 3,
+     "tipo_material": "B-600",
+     "localizacion": "EJE 1-2 COSTADO NORTE",
+     "profundidad_cm": 15,
+     "humedad_pct": 5.7,
+     "densidad_humeda_kg_m3": 1999,
+     "densidad_seca_kg_m3": 1891,
+     "compactacion_pct": 92.0,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING. GERMAN LEON",
+   "ejecutado_por": "LUIS DAVID CASTAÑEDA GARCIA",
+   "orden_trabajo": "D-2961 - OV. 251197",
+   "norma": "INV E 164:2013",
+   "cliente": "TREZE CONSTRUCCIONES S.A.S",
+   "fecha_ejecucion": "2026-12-15",
+   "numero_informe": "DGP-5186-26-1",
+   "obra": "TREZE PPTO C - 28990",
+   "fecha_elaboracion": "2026-12-17",
+   "paginas": "2 de 2",
+   "digito": "JUAN SEBASTIAN SUAREZ GONZALEZ",
+   "formato": {
+    "codigo": "F-143-1",
+    "version": "00",
+    "actualizacion": "2026-10-01"
+   },
+   "equipo": {
+    "marca": "Troxler",
+    "modelo": "3430",
+    "serie": "91837"
+   },
+   "conteo_estandar": {
+    "humedad": 732,
+    "densidad": 2230
+   },
+   "materiales": [
+    {
+     "tipo": "B-600",
+     "densidad_maxima_laboratorio_kg_m3": 2055
+    }
+   ],
+   "proyecto": "TREZE"
+  },
+  {
+   "archivo": "DENSIDADES DGP-5016-26-1 (OV 249413 - OT D-28-.docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B600",
+     "localizacion": "EJE D-C",
+     "profundidad_cm": 15,
+     "humedad_pct": 6.9,
+     "densidad_humeda_kg_m3": 2144,
+     "densidad_seca_kg_m3": 2005,
+     "compactacion_pct": 97.6,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B600",
+     "localizacion": "EJE B-A",
+     "profundidad_cm": 15,
+     "humedad_pct": 5.6,
+     "densidad_humeda_kg_m3": 1994,
+     "densidad_seca_kg_m3": 1887,
+     "compactacion_pct": 91.8,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 3,
+     "tipo_material": "B600",
+     "localizacion": "EJE 1-2 COSTADO ORIENTE",
+     "profundidad_cm": 15,
+     "humedad_pct": 5.9,
+     "densidad_humeda_kg_m3": 1987,
+     "densidad_seca_kg_m3": 1876,
+     "compactacion_pct": 91.3,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 4,
+     "tipo_material": "B600",
+     "localizacion": "EJE 2-3 COSTADO ORIENTE",
+     "profundidad_cm": 15,
+     "humedad_pct": 6.3,
+     "densidad_humeda_kg_m3": 2198,
+     "densidad_seca_kg_m3": 2068,
+     "compactacion_pct": 100.6,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING. GERMAN LEON",
+   "ejecutado_por": "JULIAN ANDRES VASQUEZ RAMIREZ",
+   "orden_trabajo": "D-2824 - OV. 249413",
+   "norma": "INV E 164:2013",
+   "cliente": "TREZE CONSTRUCCIONES S.A.S",
+   "fecha_ejecucion": "2026-12-01",
+   "numero_informe": "DGP-5016-26-1",
+   "obra": "TREZE PPTO C - 28990",
+   "fecha_elaboracion": "2026-12-04",
+   "paginas": "2 de 2",
+   "digito": "JUAN SEBASTIAN SUAREZ GONZALEZ",
+   "formato": {
+    "codigo": "F-143-1",
+    "version": "00",
+    "actualizacion": "2026-10-01"
+   },
+   "equipo": {
+    "marca": "Humboltd",
+    "modelo": "5001EZ-2",
+    "serie": "5146"
+   },
+   "conteo_estandar": {
+    "humedad": 729,
+    "densidad": 2459
+   },
+   "materiales": [
+    {
+     "tipo": "B600",
+     "densidad_maxima_laboratorio_kg_m3": 2055
+    }
+   ],
+   "proyecto": "TREZE"
+  },
+  {
+   "archivo": "DENSIDADES DGP-4921-26-1 (OV 248228 - OT D-27-.docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B-600",
+     "localizacion": "EJE D-C SUR",
+     "profundidad_cm": 20,
+     "humedad_pct": 9.7,
+     "densidad_humeda_kg_m3": 2838,
+     "densidad_seca_kg_m3": 1857,
+     "compactacion_pct": 90.4,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B-600",
+     "localizacion": "EJE D-A OCCIDENTE",
+     "profundidad_cm": 20,
+     "humedad_pct": 9.4,
+     "densidad_humeda_kg_m3": 1910,
+     "densidad_seca_kg_m3": 1747,
+     "compactacion_pct": 85.0,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 3,
+     "tipo_material": "B-600",
+     "localizacion": "EJE 1 -2 NORTE",
+     "profundidad_cm": 20,
+     "humedad_pct": 9.0,
+     "densidad_humeda_kg_m3": 1908,
+     "densidad_seca_kg_m3": 1750,
+     "compactacion_pct": 85.2,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING. GERMAN LEON",
+   "ejecutado_por": "LUIS DAVID CASTAÑEDA GARCIA",
+   "orden_trabajo": "D-2764 - OV. 248228",
+   "norma": "INV E 164:2013",
+   "cliente": "TREZE CONSTRUCCIONES S.A.S",
+   "fecha_ejecucion": "2026-11-25",
+   "numero_informe": "DGP-4921-26-1",
+   "obra": "TREZE PPTO C - 28990",
+   "fecha_elaboracion": "2026-12-01",
+   "paginas": "2 de 2",
+   "digito": "JUAN SEBASTIAN SUAREZ GONZALEZ",
+   "formato": {
+    "codigo": "F-143-1",
+    "version": "00",
+    "actualizacion": "2026-10-01"
+   },
+   "equipo": {
+    "marca": "Troxler",
+    "modelo": "3430",
+    "serie": "91837"
+   },
+   "conteo_estandar": {
+    "humedad": 734,
+    "densidad": 2228
+   },
+   "materiales": [
+    {
+     "tipo": "B-600",
+     "densidad_maxima_laboratorio_kg_m3": 2055
+    }
+   ],
+   "proyecto": "TREZE"
+  },
+  {
+   "archivo": "DENSIDADES DGP 4814-26-1 (OV 246878 - OT 8288-.docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B-600",
+     "localizacion": "EJE D AL C COSTADO SUR",
+     "profundidad_cm": 15,
+     "humedad_pct": 6.1,
+     "densidad_humeda_kg_m3": 2131,
+     "densidad_seca_kg_m3": 2008,
+     "compactacion_pct": 97.7,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B-600",
+     "localizacion": "EJE C-B COSTADO SUR",
+     "profundidad_cm": 15,
+     "humedad_pct": 6.9,
+     "densidad_humeda_kg_m3": 2142,
+     "densidad_seca_kg_m3": 2004,
+     "compactacion_pct": 97.5,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 3,
+     "tipo_material": "B-600",
+     "localizacion": "EJE DEL 1-2 COSTADO OCCIDENTE",
+     "profundidad_cm": 15,
+     "humedad_pct": 5.4,
+     "densidad_humeda_kg_m3": 2129,
+     "densidad_seca_kg_m3": 2020,
+     "compactacion_pct": 98.3,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING. GERMAN LEON",
+   "ejecutado_por": "D. DIAZ",
+   "orden_trabajo": "82881 - OV. 246878",
+   "norma": "INV E 164:2013",
+   "cliente": "TREZE CONSTRUCCIONES S.A.S",
+   "fecha_ejecucion": "2026-11-18",
+   "numero_informe": "DGP-4814-26-1",
+   "obra": "TREZE PPTO C - 28990",
+   "fecha_elaboracion": "2026-11-20",
+   "paginas": "2 DE 2",
+   "observaciones": "LA DENSIDAD MÁXIMA SECA DE LABORATORIO FUE SUMINISTRADA POR LA COMPAÑIA CONTRATANTE.",
+   "digito": "S. SUÁREZ",
+   "formato": {
+    "codigo": "F-143",
+    "version": "08",
+    "actualizacion": "2026-04-17"
+   },
+   "equipo": {
+    "marca": "HUMBOLDT",
+    "modelo": "5001C",
+    "serie": "5146"
+   },
+   "conteo_estandar": {
+    "humedad": 280.6,
+    "densidad": 2428.4
+   },
+   "materiales": [
+    {
+     "tipo": "B-600",
+     "densidad_maxima_laboratorio_kg_m3": 2055
+    }
+   ],
+   "proyecto": "TREZE"
+  },
+  {
+   "archivo": "DENSIDADES DGP-4731-26-1 (OV 246124 - OT D-26-.docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B-600",
+     "localizacion": "EJE C-D COSTADO SUR",
+     "profundidad_cm": 20,
+     "humedad_pct": 7.0,
+     "densidad_humeda_kg_m3": 2071,
+     "densidad_seca_kg_m3": 1935,
+     "compactacion_pct": 94.2,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B-600",
+     "localizacion": "EJE B-A COSTADO SUR",
+     "profundidad_cm": 20,
+     "humedad_pct": 8.3,
+     "densidad_humeda_kg_m3": 1858,
+     "densidad_seca_kg_m3": 1715,
+     "compactacion_pct": 83.5,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 3,
+     "tipo_material": "B-600",
+     "localizacion": "EJE 1-3 COSTADO ORIENTE",
+     "profundidad_cm": 20,
+     "humedad_pct": 9.0,
+     "densidad_humeda_kg_m3": 1902,
+     "densidad_seca_kg_m3": 1745,
+     "compactacion_pct": 84.9,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING. GERMAN LEON",
+   "ejecutado_por": "LUIS DAVID CASTAÑEDA GARCIA",
+   "orden_trabajo": "D-2677 - OV. 246124",
+   "norma": "INV E 164:2013",
+   "cliente": "TREZE CONSTRUCCIONES S.A.S",
+   "fecha_ejecucion": "2026-11-12",
+   "numero_informe": "DGP-4731-26-1",
+   "obra": "TREZE PPTO C - 28990",
+   "fecha_elaboracion": "2026-11-13",
+   "paginas": "2 de 2",
+   "digito": "JUAN SEBASTIAN SUAREZ GONZALEZ",
+   "formato": {
+    "codigo": "F-143-1",
+    "version": "00",
+    "actualizacion": "2026-10-01"
+   },
+   "equipo": {
+    "marca": "Troxler",
+    "modelo": "3430",
+    "serie": "91837"
+   },
+   "conteo_estandar": {
+    "humedad": 724,
+    "densidad": 2218
+   },
+   "materiales": [
+    {
+     "tipo": "B-600",
+     "densidad_maxima_laboratorio_kg_m3": 2055
+    }
+   ],
+   "proyecto": "TREZE"
+  },
+  {
+   "archivo": "DENSIDADES DGP-4624-26-1 (OV 244985 - OT 8285-.docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B-600 (1)",
+     "localizacion": "EJE B COSTADO SUR",
+     "profundidad_cm": 15,
+     "humedad_pct": 9.8,
+     "densidad_humeda_kg_m3": 2122,
+     "densidad_seca_kg_m3": 1933,
+     "compactacion_pct": 89.4,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B-600 (1)",
+     "localizacion": "EJE 1 COSTADO ORIENTE",
+     "profundidad_cm": 15,
+     "humedad_pct": 10.6,
+     "densidad_humeda_kg_m3": 2105,
+     "densidad_seca_kg_m3": 1903,
+     "compactacion_pct": 88.1,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 3,
+     "tipo_material": "B-600 (2)",
+     "localizacion": "EJE B COSTADO SUR",
+     "profundidad_cm": 15,
+     "humedad_pct": 11.8,
+     "densidad_humeda_kg_m3": 2153,
+     "densidad_seca_kg_m3": 1926,
+     "compactacion_pct": 93.7,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 4,
+     "tipo_material": "B-600 (2)",
+     "localizacion": "EJE B COSTADO ORIENTE",
+     "profundidad_cm": 15,
+     "humedad_pct": 8.7,
+     "densidad_humeda_kg_m3": 2145,
+     "densidad_seca_kg_m3": 1973,
+     "compactacion_pct": 96.0,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 5,
+     "tipo_material": "B-600 (2)",
+     "localizacion": "EJE 3 COSTADO ORIENTE",
+     "profundidad_cm": 15,
+     "humedad_pct": 8.4,
+     "densidad_humeda_kg_m3": 2167,
+     "densidad_seca_kg_m3": 1999,
+     "compactacion_pct": 97.3,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING. GERMAN LEON",
+   "ejecutado_por": "C. URRIOLA",
+   "orden_trabajo": "82857 - OV. 244985",
+   "norma": "INV E 164:2013",
+   "cliente": "TREZE CONSTRUCCIONES S.A.S",
+   "fecha_ejecucion": "2026-11-06",
+   "numero_informe": "DGP-4624-26-1",
+   "obra": "TREZE PPTO C - 28990",
+   "fecha_elaboracion": "2026-11-11",
+   "paginas": "2 DE 2",
+   "observaciones": "LA DENSIDAD MÁXIMA SECA DE LABORATORIO FUE SUMINISTRADA POR LA COMPAÑIA CONTRATANTE.",
+   "digito": "S. SUÁREZ",
+   "formato": {
+    "codigo": "F-143",
+    "version": "08",
+    "actualizacion": "2026-04-17"
+   },
+   "equipo": {
+    "marca": "HUMBOLDT",
+    "modelo": "5001C",
+    "serie": "4881"
+   },
+   "conteo_estandar": {
+    "humedad": 491.3,
+    "densidad": 3039.6
+   },
+   "materiales": [
+    {
+     "tipo": "B-600 (1)",
+     "densidad_maxima_laboratorio_kg_m3": 2161
+    },
+    {
+     "tipo": "B-600 (2)",
+     "densidad_maxima_laboratorio_kg_m3": 2055
+    }
+   ],
+   "proyecto": "TREZE"
+  },
+  {
+   "archivo": "DENSIDADES DGP-4524-26-1 (OV 243724 - OT D-25-.docx",
+   "ensayos": [
+    {
+     "ensayo": 1,
+     "tipo_material": "B-600",
+     "localizacion": "COSTADO SUR EJE -C",
+     "profundidad_cm": 15,
+     "humedad_pct": 13.3,
+     "densidad_humeda_kg_m3": 1914,
+     "densidad_seca_kg_m3": 1689,
+     "compactacion_pct": 79.7,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 2,
+     "tipo_material": "B-600",
+     "localizacion": "COSTADO SUR EJE -B-A",
+     "profundidad_cm": 15,
+     "humedad_pct": 10.9,
+     "densidad_humeda_kg_m3": 1741,
+     "densidad_seca_kg_m3": 1570,
+     "compactacion_pct": 74.1,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 3,
+     "tipo_material": "B-600",
+     "localizacion": "COSTADO ORIENTAL EJE -1-A",
+     "profundidad_cm": 15,
+     "humedad_pct": 7.5,
+     "densidad_humeda_kg_m3": 1911,
+     "densidad_seca_kg_m3": 1777,
+     "compactacion_pct": 83.8,
+     "metodo": "TD"
+    },
+    {
+     "ensayo": 4,
+     "tipo_material": "B-600",
+     "localizacion": "COSTADO ORIENTE 3-A",
+     "profundidad_cm": 15,
+     "humedad_pct": 10.9,
+     "densidad_humeda_kg_m3": 1925,
+     "densidad_seca_kg_m3": 1735,
+     "compactacion_pct": 81.8,
+     "metodo": "TD"
+    }
+   ],
+   "paginas_pdf": 2,
+   "dirigido_a": "ING. GERMAN LEON",
+   "ejecutado_por": "LUIS DAVID CASTAÑEDA GARCIA",
+   "orden_trabajo": "D-2550 - OV. 243724",
+   "norma": "INV E 164:2013",
+   "cliente": "TREZE CONSTRUCCIONES S.A.S",
+   "fecha_ejecucion": "2026-10-28",
+   "numero_informe": "DGP-4524-26-1",
+   "obra": "TREZE PPTO C - 28990",
+   "fecha_elaboracion": "2026-11-03",
+   "paginas": "2 de 2",
+   "digito": "JUAN SEBASTIAN SUAREZ GONZALEZ",
+   "formato": {
+    "codigo": "F-143-1",
+    "version": "00",
+    "actualizacion": "2026-10-01"
+   },
+   "equipo": {
+    "marca": "Troxler",
+    "modelo": "3440",
+    "serie": "31510"
+   },
+   "conteo_estandar": {
+    "humedad": 707,
+    "densidad": 1833
+   },
+   "materiales": [
+    {
+     "tipo": "B-600",
+     "densidad_maxima_laboratorio_kg_m3": 2120
+    }
+   ],
+   "proyecto": "TREZE"
+  }
+ ]
+}
