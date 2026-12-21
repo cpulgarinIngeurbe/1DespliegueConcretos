@@ -18,7 +18,7 @@
     title.textContent = '';
     palabras.forEach(function (p, i) {
         var w = document.createElement('span');
-        w.className = 'ig-word' + (/concretos/i.test(p) ? ' ig-accent' : '');
+        w.className = 'ig-word' + (/laboratorio/i.test(p) ? ' ig-accent' : '');
         w.setAttribute('aria-hidden', 'true');
         Array.from(p).forEach(function (c) {
             var s = document.createElement('span');
