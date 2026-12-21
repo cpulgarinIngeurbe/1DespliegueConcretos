@@ -44,7 +44,7 @@ jobs:
           python << 'EOF'
           import asyncio
           from playwright.async_api import async_playwright
-          import os
+          import os, zipfile
           from pathlib import Path
 
           # Lista de proyectos
@@ -88,64 +88,78 @@ jobs:
                           await page.wait_for_timeout(1000)
                           print(f'[+] ✅ En Data Muestras - {proyecto}')
 
-                          # Seleccionar opción en dropdown
-                          await page.locator('div.css-1q5wwa7').click()
-                          await page.wait_for_timeout(1000)
-                          await page.locator('[role="option"]').last.click()
-                          await page.wait_for_timeout(2000)
-                          print(f'[+] ✅ Opción seleccionada - {proyecto}')
+                          # Hasta 3 rondas: seleccionar la última opción (máx. registros), esperar a que la
+                          # tabla cargue (contador "N Resultados" > 0, sin spinner) y exportar. Si el Excel
+                          # sale vacío aunque la plataforma tenga datos, se recarga y se reintenta.
+                          filepath = f'datos/reporte_concrelab_{proyecto}.xlsx'
+                          for ronda in range(1, 4):
+                              if ronda > 1:
+                                  print(f'[!] Excel vacío con datos en pantalla, ronda {ronda} - {proyecto}')
+                                  await page.reload(timeout=60000)
+                                  await page.wait_for_timeout(5000)
+                              await page.locator('div.css-1q5wwa7').click()
+                              await page.wait_for_timeout(1000)
+                              await page.locator('[role="option"]').last.click()
+                              await page.wait_for_timeout(2000)
+                              print(f'[+] ✅ Opción seleccionada - {proyecto}')
 
-                          # Esperar a que la página se cargue completamente
-                          await page.wait_for_load_state('networkidle', timeout=20000)
-                          await page.wait_for_timeout(2000)
-                          print(f'[+] Esperando a que aparezca el botón - {proyecto}...')
-
-                          # Intentar múltiples selectores para encontrar el botón (Mas o More)
-                          selectors = [
-                              'button[title="More"]',
-                              'button[title="Mas"]',
-                              'button[aria-label*="More"]',
-                              'button[aria-label*="Mas"]',
-                              'button:has-text("More")',
-                              'button:has-text("Mas")',
-                              'button[class*="more"]',
-                              'button[class*="mas"]'
-                          ]
-
-                          boton_encontrado = False
-                          for selector in selectors:
                               try:
-                                  elemento = page.locator(selector)
-                                  if await elemento.is_visible(timeout=5000):
-                                      await elemento.click()
-                                      await page.wait_for_timeout(1000)
-                                      print(f'[+] ✅ Botón encontrado con selector: {selector} - {proyecto}')
-                                      boton_encontrado = True
+                                  await page.wait_for_load_state('networkidle', timeout=20000)
+                              except Exception:
+                                  pass
+
+                              # Esperar a que el contador de resultados sea > 0 y se estabilice (máx ~90 s)
+                              n_res, previo = 0, -1
+                              for _ in range(45):
+                                  try:
+                                      txt = await page.get_by_text('Resultados').first.inner_text(timeout=2000)
+                                      n_res = int(''.join(c for c in txt if c.isdigit()) or 0)
+                                  except Exception:
+                                      n_res = 0
+                                  if n_res > 0 and n_res == previo:
                                       break
-                              except:
+                                  previo = n_res
+                                  await page.wait_for_timeout(2000)
+                              await page.wait_for_timeout(3000)
+                              print(f'[*] Resultados en pantalla: {n_res} - {proyecto}')
+
+                              boton_encontrado = False
+                              for selector in ['button[title="More"]', 'button[title="Mas"]', 'button[aria-label*="More"]',
+                                               'button[aria-label*="Mas"]', 'button:has-text("More")', 'button:has-text("Mas")',
+                                               'button[class*="more"]', 'button[class*="mas"]']:
+                                  try:
+                                      elemento = page.locator(selector)
+                                      if await elemento.is_visible(timeout=5000):
+                                          await elemento.click()
+                                          await page.wait_for_timeout(1000)
+                                          boton_encontrado = True
+                                          break
+                                  except Exception:
+                                      continue
+                              if not boton_encontrado:
+                                  print(f'[!] No se encontró el botón More/Mas - {proyecto}')
                                   continue
 
-                          if not boton_encontrado:
-                              print(f'[!] Error: No se encontró el botón More/Mas para {proyecto}')
-                              continue
+                              bajado = False
+                              for intento in range(1, 4):
+                                  try:
+                                      async with page.expect_download(timeout=20000) as download_info:
+                                          await page.get_by_text('Exportar a Excel').click()
+                                      download = await download_info.value
+                                      await download.save_as(filepath)
+                                      bajado = True
+                                      break
+                                  except Exception as e:
+                                      print(f'[!] Intento {intento} falló - {proyecto}')
+                                      await page.wait_for_timeout(2000 * intento)
+                              if not bajado:
+                                  continue
 
-                          # Capturar descarga con reintentos
-                          for intento in range(1, 4):
-                              try:
-                                  async with page.expect_download(timeout=20000) as download_info:
-                                      await page.get_by_text('Exportar a Excel').click()
-
-                                  download = await download_info.value
-                                  filepath = f'datos/reporte_concrelab_{proyecto}.xlsx'
-                                  await download.save_as(filepath)
-                                  print(f'[+] ✅ Descargado: {filepath}')
+                              with zipfile.ZipFile(filepath) as z:
+                                  filas = z.read('xl/worksheets/sheet1.xml').count(b'<row ') - 4
+                              print(f'[+] ✅ Descargado: {filepath} ({max(filas, 0)} filas, pantalla {n_res})')
+                              if filas > 0 or n_res == 0:
                                   break
-                              except Exception as e:
-                                  if intento < 3:
-                                      print(f'[!] Intento {intento} falló, reintentando... - {proyecto}')
-                                  else:
-                                      print(f'[!] Falló después de 3 intentos para {proyecto}')
-                                  await page.wait_for_timeout(2000 * intento)
 
                       except Exception as e:
                           print(f'[!] ERROR en {proyecto}: {str(e)}')
