@@ -39,3 +39,15 @@
     document.getElementById('dnReset').addEventListener('click', function () { selP.value = ''; inp.value = ''; pintar(); });
     pintar();
 })();
+
+(function () {
+    var botones = document.querySelectorAll('.modulo-btn'), panel = document.getElementById('densidades');
+    botones.forEach(function (b) {
+        b.addEventListener('click', function () {
+            var dens = b.getAttribute('data-modulo') === 'densidades';
+            botones.forEach(function (x) { x.classList.toggle('active', x === b); });
+            document.body.classList.toggle('modulo-densidades', dens);
+            if (panel) panel.classList.toggle('active', dens);
+        });
+    });
+})();

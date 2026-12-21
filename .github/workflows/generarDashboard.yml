@@ -439,12 +439,15 @@ jobs:
                   <h1 class="app-header-title">Informes de Laboratorio</h1>
               </header>
               <div class="container">
+                  <div class="modulo-switch">
+                      <button type="button" class="modulo-btn active" data-modulo="concretos">Concretos</button>
+                      <button type="button" class="modulo-btn" data-modulo="densidades">Densidades</button>
+                  </div>
                   <div class="tabs-container">
                       <button class="tab-button active" data-tab="incumplimientos">Alertas Incumplimientos</button>
                       <button class="tab-button" data-tab="alertas">Control 28 Días</button>
                       <button class="tab-button" data-tab="consolidado">Consolidado</button>
                       <button class="tab-button" data-tab="seguimiento">Seguimiento</button>
-                      <button class="tab-button" data-tab="densidades">Densidades</button>
                   </div>
 
                   <div id="incumplimientos" class="tab-content active">
