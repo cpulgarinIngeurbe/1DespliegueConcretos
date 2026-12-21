@@ -8,9 +8,10 @@
 #dnTabla tr.dn-sep td { border-top: 2px solid #A3C610; }
 
 /* Selector de módulo: Concretos | Densidades */
-.modulo-switch { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 8px; border: 1px solid #A3C610; border-radius: 999px; background: #fff; }
+.modulo-switch { display: flex; width: fit-content; gap: 4px; padding: 4px; margin: 0 0 8px; border: 1px solid #A3C610; border-radius: 999px; background: #fff; }
 .modulo-btn { padding: 8px 22px; border: 0; border-radius: 999px; background: transparent; color: #4B4F1D; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s; }
 .modulo-btn:hover { background: #f0f5a0; color: #3D4800; }
 .modulo-btn.active { background: #4B4F1D; color: #A3C610; }
 body.modulo-densidades .tabs-container, body.modulo-densidades .ig-kpis { display: none !important; }
 body.modulo-densidades .tab-content:not(#densidades) { display: none !important; }
+.modulo-switch + .tabs-container { margin-left: 18px; }
