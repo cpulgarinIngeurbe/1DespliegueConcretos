@@ -9,7 +9,7 @@
     <script>
         // Anti-cache: en cada carga limpia caches/service workers y verifica que esta sea la ULTIMA version publicada.
         (function () {
-            var BUILD_ID = "20261221190256";
+            var BUILD_ID = "20261221194138";
             window.BUILD_ID = BUILD_ID; // lo usa el encabezado para mostrar la hora de sincronización
             try {
                 if ('serviceWorker' in navigator) {
@@ -84,6 +84,14 @@
 #dnTabla td { padding: 2px 4px; text-align: center; border-bottom: 1px solid #eee; white-space: nowrap; }
 #dnTabla td.dn-l { text-align: left; }
 #dnTabla tr.dn-sep td { border-top: 2px solid #A3C610; }
+
+/* Selector de módulo: Concretos | Densidades */
+.modulo-switch { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 8px; border: 1px solid #A3C610; border-radius: 999px; background: #fff; }
+.modulo-btn { padding: 8px 22px; border: 0; border-radius: 999px; background: transparent; color: #4B4F1D; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s; }
+.modulo-btn:hover { background: #f0f5a0; color: #3D4800; }
+.modulo-btn.active { background: #4B4F1D; color: #A3C610; }
+body.modulo-densidades .tabs-container, body.modulo-densidades .ig-kpis { display: none !important; }
+body.modulo-densidades .tab-content:not(#densidades) { display: none !important; }
 
         .filter-dropdown .filter-search { position: sticky; top: 0; background: #fff; padding: 6px; border-bottom: 1px solid #e5e2dd; z-index: 2; }
 .filter-dropdown .filter-search input { width: 100%; box-sizing: border-box; padding: 5px 8px; font-size: 10px; border: 1px solid rgba(122,179,66,.6); border-radius: 3px; outline: none; }
@@ -333,12 +341,15 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
         <h1 class="app-header-title">Informes de Laboratorio</h1>
     </header>
     <div class="container">
+        <div class="modulo-switch">
+            <button type="button" class="modulo-btn active" data-modulo="concretos">Concretos</button>
+            <button type="button" class="modulo-btn" data-modulo="densidades">Densidades</button>
+        </div>
         <div class="tabs-container">
             <button class="tab-button active" data-tab="incumplimientos">Alertas Incumplimientos</button>
             <button class="tab-button" data-tab="alertas">Control 28 Días</button>
             <button class="tab-button" data-tab="consolidado">Consolidado</button>
             <button class="tab-button" data-tab="seguimiento">Seguimiento</button>
-            <button class="tab-button" data-tab="densidades">Densidades</button>
         </div>
 
         <div id="incumplimientos" class="tab-content active">
@@ -2628,6 +2639,18 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
     pintar();
 })();
 
+(function () {
+    var botones = document.querySelectorAll('.modulo-btn'), panel = document.getElementById('densidades');
+    botones.forEach(function (b) {
+        b.addEventListener('click', function () {
+            var dens = b.getAttribute('data-modulo') === 'densidades';
+            botones.forEach(function (x) { x.classList.toggle('active', x === b); });
+            document.body.classList.toggle('modulo-densidades', dens);
+            if (panel) panel.classList.toggle('active', dens);
+        });
+    });
+})();
+
     </script>
     <script>
 // ===== Extras de filtros: buscador dentro de los desplegables + descarga de Excel filtrado =====
@@ -3230,4 +3253,4 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
     </script>
 </body>
 </html>
-<!-- Generated: 2026-12-21T19:03:05.848051 -->
+<!-- Generated: 2026-12-21T19:41:47.839697 -->
