@@ -1,0 +1,8 @@
+.dn-sel, .dn-inp { font-size: 8px; padding: 3px 6px; border: 1px solid #A3C610; border-radius: 4px; background: #fff; color: #4B4F1D; }
+.dn-inp { min-width: 220px; }
+.dn-wrap { max-height: 70vh; overflow: auto; }
+#dnTabla { width: 100%; border-collapse: collapse; font-size: 8px; }
+#dnTabla th { position: sticky; top: 0; background: #f1f5e0; color: #4B4F1D; padding: 3px 4px; text-align: center; border-bottom: 1px solid #A3C610; white-space: nowrap; }
+#dnTabla td { padding: 2px 4px; text-align: center; border-bottom: 1px solid #eee; white-space: nowrap; }
+#dnTabla td.dn-l { text-align: left; }
+#dnTabla tr.dn-sep td { border-top: 2px solid #A3C610; }

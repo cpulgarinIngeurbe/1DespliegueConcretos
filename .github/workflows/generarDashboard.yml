@@ -273,6 +273,31 @@ jobs:
           tema_css = leer_plantilla('tema.css')
           tema_js = leer_plantilla('tema.js')
           barras_js = leer_plantilla('barras.js')
+
+          # Pestaña Densidades: datos de densidades/densidades.json (los genera descarga-densidades.yml, solo manual)
+          densidades_css = leer_plantilla('densidades.css')
+          densidades_panel = leer_plantilla('densidades.html')
+          densidades_js = leer_plantilla('densidades.js')
+          _filas_d = []
+          if os.path.exists('densidades/densidades.json'):
+              with open('densidades/densidades.json', 'r', encoding='utf-8') as _f:
+                  for _inf in _json.load(_f).get('informes', []):
+                      _mats = _inf.get('materiales', [])
+                      _eq = _inf.get('equipo', {})
+                      for _e in _inf.get('ensayos', []):
+                          _dm = next((m.get('densidad_maxima_laboratorio_kg_m3') for m in _mats if m.get('tipo') == _e.get('tipo_material')), None)
+                          if _dm is None and len(_mats) == 1:
+                              _dm = _mats[0].get('densidad_maxima_laboratorio_kg_m3')
+                          _filas_d.append({
+                              'proyecto': _inf.get('proyecto', ''), 'informe': _inf.get('numero_informe', ''),
+                              'fecha_ejecucion': _inf.get('fecha_ejecucion', ''), 'fecha_elaboracion': _inf.get('fecha_elaboracion', ''),
+                              'ensayo': _e.get('ensayo'), 'material': _e.get('tipo_material', ''), 'localizacion': _e.get('localizacion', ''),
+                              'metodo': _e.get('metodo', ''), 'profundidad_cm': _e.get('profundidad_cm'), 'humedad_pct': _e.get('humedad_pct'),
+                              'densidad_humeda': _e.get('densidad_humeda_kg_m3'), 'densidad_seca': _e.get('densidad_seca_kg_m3'),
+                              'densidad_maxima': _dm, 'compactacion_pct': _e.get('compactacion_pct'),
+                              'equipo': ' '.join(str(_eq.get(k, '')) for k in ('marca', 'modelo', 'serie')).strip()})
+          densidades_json = _json.dumps(_filas_d, ensure_ascii=False).replace('</', '<\/')
+          print(f'[+] Densidades: {len(_filas_d)} ensayos')
           curvas_js = leer_plantilla('curvas.js')
           carga_js = leer_plantilla('carga_datos.js')
           pantalla_js = leer_plantilla('pantalla_completa.js')
@@ -335,6 +360,7 @@ jobs:
                   .tab-content {{ display: none; }}
                   .tab-content.active {{ display: block; }}
                   {seguimiento_css}
+                  {densidades_css}
                   {filtros_css}
                   .selector-section {{ margin-bottom: 8px; }}
                   .selector-label {{ font-size: 7px; color: #4B4F1D; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 2px; display: block; }}
@@ -418,6 +444,7 @@ jobs:
                       <button class="tab-button" data-tab="alertas">Control 28 Días</button>
                       <button class="tab-button" data-tab="consolidado">Consolidado</button>
                       <button class="tab-button" data-tab="seguimiento">Seguimiento</button>
+                      <button class="tab-button" data-tab="densidades">Densidades</button>
                   </div>
 
                   <div id="incumplimientos" class="tab-content active">
@@ -591,6 +618,7 @@ jobs:
                       </div>
                   </div>
                   {seguimiento_panel}
+                  {densidades_panel}
                   <div class="footer">
                       Version {version}
                   </div>
@@ -599,6 +627,7 @@ jobs:
               <script>
                   // Datos de las tres pestañas
                   window.PROYECTOS_DATOS = {proyectos_datos_json};
+                  window.DENSIDADES = {densidades_json};
                   const datosConsolidado = {muestra_consolidado};
                   const datosAlertas = {muestra_alertas};
                   const datosIncumplimientos = {datos_tabs['incumplimientos']};
@@ -2406,6 +2435,9 @@ jobs:
               </script>
               <script>
           {seguimiento_js}
+              </script>
+              <script>
+          {densidades_js}
               </script>
               <script>
           {filtros_js}

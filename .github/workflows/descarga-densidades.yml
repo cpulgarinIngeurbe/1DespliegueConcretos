@@ -1,0 +1,58 @@
+name: 🧱 Descarga Densidades (manual, en pruebas)
+
+# Elemento independiente: NO forma parte de la Orquestación. Solo se ejecuta a mano.
+# Descarga los informes de densidades de rellenos (Concrelab > Geotecnia), los convierte a Word
+# liviano en densidades/<PROYECTO>/ y actualiza densidades/densidades.json.
+# La pestaña "Densidades" del dashboard lee ese JSON cuando se ejecuta Generar Dashboard.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: descarga-densidades
+  cancel-in-progress: false
+
+jobs:
+  descargar-densidades:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Clonar repositorio
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_TOKEN }}
+
+      - name: 🐍 Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: 📦 Instalar dependencias
+        run: |
+          pip install playwright pdfplumber pdf2docx python-docx
+          playwright install chromium
+
+      - name: ⬇️ Descargar y convertir informes de densidades
+        env:
+          CONCRELAB_TREZE_USER: ${{ secrets.CONCRELAB_TREZE_USER }}
+          CONCRELAB_TREZE_PASS: ${{ secrets.CONCRELAB_TREZE_PASS }}
+        run: python densidades/descargar_densidades.py
+
+      - name: 🔧 Configurar Git
+        run: |
+          git config --global user.email "action@github.com"
+          git config --global user.name "GitHub Action Bot"
+
+      - name: 📤 Commit y Push
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: |
+          git add densidades/
+          if git diff --quiet --cached; then
+            echo "[*] Sin cambios"
+          else
+            git commit -m "[AUTO] Descarga Densidades - $(date '+%Y-%m-%d %H:%M:%S')"
+            git pull --rebase -X theirs origin main
+            git push origin main
+            echo "[+] Push completado"
+          fi
