@@ -9,7 +9,7 @@
     <script>
         // Anti-cache: en cada carga limpia caches/service workers y verifica que esta sea la ULTIMA version publicada.
         (function () {
-            var BUILD_ID = "20261221185511";
+            var BUILD_ID = "20261221190055";
             window.BUILD_ID = BUILD_ID; // lo usa el encabezado para mostrar la hora de sincronización
             try {
                 if ('serviceWorker' in navigator) {
@@ -33,7 +33,7 @@
                 .catch(function () {});
         })();
     </script>
-    <title>Informe de Resistencia de Concretos</title>
+    <title>Informes de Laboratorio</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <style>
         body { background-color: #ffffff; color: #141311; margin: 0; padding: 6px; font-family: 'Inter', sans-serif; font-size: 10px; zoom: 110%; }
@@ -330,7 +330,7 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
 <body>
     <header class="app-header">
         <img src="Visuales/inge.png" alt="Logo Ingeurbe" class="app-header-logo">
-        <h1 class="app-header-title">Informe de Resistencia de Concretos</h1>
+        <h1 class="app-header-title">Informes de Laboratorio</h1>
     </header>
     <div class="container">
         <div class="tabs-container">
@@ -3008,7 +3008,7 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
     title.textContent = '';
     palabras.forEach(function (p, i) {
         var w = document.createElement('span');
-        w.className = 'ig-word' + (/concretos/i.test(p) ? ' ig-accent' : '');
+        w.className = 'ig-word' + (/laboratorio/i.test(p) ? ' ig-accent' : '');
         w.setAttribute('aria-hidden', 'true');
         Array.from(p).forEach(function (c) {
             var s = document.createElement('span');
@@ -3230,4 +3230,4 @@ td.red-negative.red-fuerte { background-color: #f08a8a !important; color: #4a0a0
     </script>
 </body>
 </html>
-<!-- Generated: 2026-12-21T18:55:18.941449 -->
+<!-- Generated: 2026-12-21T19:01:04.826711 -->
