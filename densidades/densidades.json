@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-29 15:40",
- "total_informes": 17,
+ "generado": "2026-12-30 14:49",
+ "total_informes": 18,
  "total_ensayos": 42,
  "informes": [
   {
@@ -1052,6 +1052,18 @@
     "actualizacion": "2024-04-11"
    },
    "proyecto": "FLORA"
+  },
+  {
+   "archivo": "DGP 5295-26 (OV 251247 - OT RT-10216).docx",
+   "ensayos": [],
+   "paginas_pdf": 3,
+   "norma": "INV E 142:2013",
+   "formato": {
+    "codigo": "F-127",
+    "version": "12",
+    "actualizacion": "2026-05-11"
+   },
+   "proyecto": "TREZE"
   }
  ]
 }
